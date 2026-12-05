@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Documentation & Architecture Blueprint | Sahayak AI</title>
+    <meta name="description" content="Technical documentation, system architecture, REST API reference, and user manual for Sahayak AI multi-modal accessibility platform.">
+    <link rel="stylesheet" href="style.css?v=4.2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================================
+           GLOBAL RESETS & DARK MODE FOUNDATION FOR DOCS PAGE
+           ======================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body.docs-page-body,
+        body.docs-page-body.dark-mode {
+            background: #080c16 !important;
+            color: #cbd5e1 !important;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        /* Ambient Glow Mesh Orbs */
+        .ambient-glow {
+            position: fixed;
+            width: 550px;
+            height: 550px;
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: 0.22;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .glow-1 {
+            top: -120px;
+            right: -100px;
+            background: radial-gradient(circle, #635bff, #a855f7);
+        }
+        .glow-2 {
+            bottom: 10%;
+            left: -150px;
+            background: radial-gradient(circle, #06b6d4, #3b82f6);
+        }
+
+        /* Top Sticky Navigation */
+        .docs-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 5%;
+            background: rgba(11, 17, 32, 0.96) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .docs-nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .docs-brand-logo {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #635bff, #4f46e5);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(99, 91, 255, 0.45);
+        }
+
+        .docs-brand-text h1 {
+            font-size: 20px;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ffffff 40%, #a5b4fc) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+        }
+
+        .docs-brand-text small {
+            display: block;
+            font-size: 11px;
+            color: #94a3b8 !important;
+            font-weight: 500;
+        }
+
+        .docs-nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* Theme Mode Switcher Pill */
+        .theme-mode-pill {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 12px;
+            padding: 3px;
+            gap: 3px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .theme-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 13px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #94a3b8;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .theme-tab-btn:hover {
+            color: #ffffff;
+        }
+
+        .theme-tab-btn.active {
+            background: linear-gradient(135deg, #635bff, #4f46e5);
+            color: #ffffff;
+            box-shadow: 0 2px 10px rgba(99, 91, 255, 0.4);
+        }
+
+        .nav-app-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #635bff, #4f46e5);
+            color: #ffffff !important;
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(99, 91, 255, 0.35);
+        }
+
+        .nav-app-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(99, 91, 255, 0.5);
+            color: #ffffff !important;
+        }
+
+        /* Main Content Wrapper */
+        .docs-main-wrapper {
+            flex: 1;
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 24px 80px 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .docs-page-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .docs-page-header .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.15) !important;
+            color: #818cf8 !important;
+            border: 1px solid rgba(99, 102, 241, 0.3) !important;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .docs-page-header h2 {
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin: 0 0 12px 0;
+            color: #f8fafc !important;
+        }
+
+        .docs-page-header p {
+            color: #94a3b8 !important;
+            font-size: 16px;
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* OVERRIDE ALL GLASS CARDS SPECIFICALLY FOR DOCS DARK MODE */
+        body.docs-page-body .glass-card,
+        body.docs-page-body .docs-hero-bar,
+        body.docs-page-body .doc-section-card,
+        body.docs-page-body .doc-card,
+        body.docs-page-body .arch-box,
+        body.docs-page-body .doc-table-wrapper,
+        body.docs-page-body .voice-lexicon-box {
+            background: rgba(15, 23, 42, 0.92) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45) !important;
+            color: #cbd5e1 !important;
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+        }
+
+        /* Hero Action Bar */
+        .docs-hero-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            margin-bottom: 24px;
+            border-radius: 16px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .docs-hero-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .doc-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.15) !important;
+            border: 1px solid rgba(16, 185, 129, 0.35) !important;
+            color: #34d399 !important;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulseGlow 1.8s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.6; }
+        }
+
+        .doc-version-tag {
+            color: #94a3b8 !important;
+            font-size: 13px;
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            background: rgba(255, 255, 255, 0.06) !important;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        }
+
+        .docs-hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .doc-action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: none;
+            text-decoration: none;
+        }
+
+        .doc-action-btn.primary {
+            background: linear-gradient(135deg, #635bff, #4f46e5);
+            color: #ffffff !important;
+            box-shadow: 0 4px 14px rgba(99, 91, 255, 0.35);
+        }
+        .doc-action-btn.primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(99, 91, 255, 0.5);
+        }
+
+        .doc-action-btn.secondary {
+            background: rgba(30, 41, 59, 0.9) !important;
+            color: #e2e8f0 !important;
+            border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        }
+        .doc-action-btn.secondary:hover {
+            background: rgba(51, 65, 85, 1) !important;
+            color: #ffffff !important;
+            border-color: rgba(99, 102, 241, 0.5) !important;
+        }
+
+        .doc-action-btn.outline {
+            background: transparent !important;
+            color: #818cf8 !important;
+            border: 1px solid rgba(99, 102, 241, 0.45) !important;
+        }
+        .doc-action-btn.outline:hover {
+            background: rgba(99, 102, 241, 0.15) !important;
+            color: #a5b4fc !important;
+        }
+
+        /* Documentation Tabs Nav */
+        .docs-tabs-nav {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            padding: 6px;
+            background: rgba(15, 23, 42, 0.8) !important;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            scrollbar-width: thin;
+        }
+
+        .doc-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            color: #94a3b8 !important;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.25s ease;
+        }
+
+        .doc-tab-btn:hover {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.08) !important;
+        }
+
+        .doc-tab-btn.active {
+            background: linear-gradient(135deg, #635bff, #4f46e5) !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 14px rgba(99, 91, 255, 0.45) !important;
+        }
+
+        /* Content Panes */
+        .doc-pane {
+            display: none;
+            animation: fadeInPane 0.25s ease forwards;
+        }
+        .doc-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeInPane {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .doc-section-card {
+            border-radius: 18px;
+            padding: 32px;
+        }
+
+        .doc-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .doc-card-header h3 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #f8fafc !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .doc-chip {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            background: rgba(99, 102, 241, 0.2) !important;
+            color: #818cf8 !important;
+            border-radius: 999px;
+            border: 1px solid rgba(99, 102, 241, 0.35) !important;
+        }
+
+        .doc-lead {
+            color: #cbd5e1 !important;
+            font-size: 15.5px;
+            line-height: 1.65;
+            margin-bottom: 24px;
+        }
+
+        /* Architecture Flow Grid */
+        .arch-flow-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .arch-box {
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            background: rgba(30, 41, 59, 0.8) !important;
+        }
+
+        .arch-badge {
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: #635bff;
+            color: #ffffff !important;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .arch-box.backend-tier .arch-badge {
+            background: #10b981;
+        }
+
+        .arch-box h4 {
+            font-size: 18px;
+            color: #f8fafc !important;
+            margin-top: 6px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .arch-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .arch-box ul li {
+            font-size: 13.5px;
+            color: #cbd5e1 !important;
+            margin-bottom: 10px;
+            line-height: 1.55;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .arch-box ul li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #818cf8;
+            font-size: 18px;
+            top: -2px;
+        }
+
+        .arch-box ul li strong {
+            color: #ffffff !important;
+        }
+
+        .arch-connector {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: #635bff;
+            font-size: 20px;
+        }
+
+        .arch-connector span {
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8 !important;
+            background: rgba(15, 23, 42, 0.9);
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Code Blocks */
+        .doc-code-wrapper {
+            background: #040711 !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.98) !important;
+            padding: 10px 16px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #94a3b8 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+        }
+
+        .copy-small-btn {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border: 1px solid rgba(255, 255, 255, 0.15) !important;
+            color: #cbd5e1 !important;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .copy-small-btn:hover {
+            background: #635bff !important;
+            color: #ffffff !important;
+            border-color: #635bff !important;
+        }
+
+        .doc-code-block {
+            padding: 18px 20px;
+            margin: 0;
+            background: #040711 !important;
+            color: #e2e8f0 !important;
+            font-family: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+            font-size: 13.5px;
+            line-height: 1.6;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .doc-code-block.markdown-view {
+            max-height: 540px;
+            overflow-y: auto;
+            background: #060913 !important;
+        }
+
+        /* Metrics Row */
+        .doc-metrics-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .metric-card {
+            background: rgba(30, 41, 59, 0.8) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .metric-val {
+            font-size: 26px;
+            font-weight: 900;
+            color: #818cf8 !important;
+            margin-bottom: 4px;
+        }
+
+        .metric-label {
+            font-size: 12.5px;
+            color: #94a3b8 !important;
+            font-weight: 600;
+        }
+
+        /* API Table */
+        .doc-table-wrapper {
+            overflow-x: auto;
+            border-radius: 14px;
+            margin-bottom: 24px;
+        }
+
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            text-align: left;
+        }
+
+        .doc-table th {
+            background: rgba(30, 41, 59, 0.98) !important;
+            color: #ffffff !important;
+            font-weight: 700;
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+            white-space: nowrap;
+        }
+
+        .doc-table td {
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+            color: #cbd5e1 !important;
+            background: rgba(15, 23, 42, 0.75) !important;
+            vertical-align: middle;
+        }
+
+        .doc-table tr:hover td {
+            background: rgba(99, 102, 241, 0.12) !important;
+            color: #ffffff !important;
+        }
+
+        .doc-table code {
+            background: rgba(99, 102, 241, 0.22) !important;
+            color: #c7d2fe !important;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 12.5px;
+            border: 1px solid rgba(99, 102, 241, 0.35) !important;
+        }
+
+        .badge-post {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.18) !important;
+            color: #34d399 !important;
+            border: 1px solid rgba(16, 185, 129, 0.4) !important;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-get {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.18) !important;
+            color: #38bdf8 !important;
+            border: 1px solid rgba(56, 189, 248, 0.4) !important;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Modules Grid */
+        .doc-grid-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .doc-card {
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .doc-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(99, 102, 241, 0.4) !important;
+        }
+
+        .doc-card-icon {
+            font-size: 26px;
+            margin-bottom: 16px;
+        }
+
+        .doc-card h4 {
+            font-size: 17px;
+            color: #f8fafc !important;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .doc-card p {
+            font-size: 13.5px;
+            color: #94a3b8 !important;
+            line-height: 1.6;
+        }
+
+        /* Keyboard / Voice Lexicon */
+        kbd {
+            background: #1e293b !important;
+            border: 1px solid #475569 !important;
+            border-radius: 5px;
+            box-shadow: 0 2px 0 #0f172a;
+            color: #f8fafc !important;
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 8px;
+            white-space: nowrap;
+        }
+
+        .voice-lexicon-box {
+            margin-top: 24px;
+            border-radius: 14px;
+            padding: 22px;
+            background: rgba(30, 41, 59, 0.8) !important;
+        }
+
+        .voice-lexicon-box h4 {
+            font-size: 16px;
+            color: #f1f5f9 !important;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .voice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .voice-col h5 {
+            font-size: 14px;
+            color: #818cf8 !important;
+            margin-bottom: 10px;
+        }
+
+        .voice-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .voice-col ul li {
+            font-size: 13.5px;
+            color: #cbd5e1 !important;
+            margin-bottom: 8px;
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .voice-col ul li::before {
+            content: "›";
+            position: absolute;
+            left: 0;
+            color: #635bff;
+            font-weight: bold;
+            font-size: 16px;
+            top: -2px;
+        }
+
+        /* Footer */
+        .docs-footer {
+            background: #050811 !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+            padding: 30px 20px;
+            text-align: center;
+            color: #64748b !important;
+            font-size: 13px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .docs-footer a {
+            color: #818cf8 !important;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .docs-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ========================================================
+           LIGHT MODE OVERRIDES
+           ======================================================== */
+        body.docs-page-body.light-mode {
+            background: #f1f5f9 !important;
+            color: #0f172a !important;
+        }
+
+        body.docs-page-body.light-mode .docs-navbar {
+            background: rgba(255, 255, 255, 0.96) !important;
+            border-bottom: 1px solid #cbd5e1 !important;
+        }
+
+        body.docs-page-body.light-mode .docs-brand-text h1 {
+            background: linear-gradient(135deg, #0f172a 40%, #635bff) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+        }
+
+        body.docs-page-body.light-mode .docs-page-header h2 {
+            color: #0f172a !important;
+        }
+
+        body.docs-page-body.light-mode .docs-page-header p {
+            color: #475569 !important;
+        }
+
+        body.docs-page-body.light-mode .glass-card,
+        body.docs-page-body.light-mode .docs-hero-bar,
+        body.docs-page-body.light-mode .doc-section-card,
+        body.docs-page-body.light-mode .doc-card,
+        body.docs-page-body.light-mode .arch-box,
+        body.docs-page-body.light-mode .doc-table-wrapper,
+        body.docs-page-body.light-mode .voice-lexicon-box {
+            background: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06) !important;
+            color: #1e293b !important;
+        }
+
+        body.docs-page-body.light-mode h1,
+        body.docs-page-body.light-mode h2,
+        body.docs-page-body.light-mode h3,
+        body.docs-page-body.light-mode h4,
+        body.docs-page-body.light-mode h5 {
+            color: #0f172a !important;
+        }
+
+        body.docs-page-body.light-mode p,
+        body.docs-page-body.light-mode .doc-lead,
+        body.docs-page-body.light-mode .arch-box ul li,
+        body.docs-page-body.light-mode .voice-col ul li {
+            color: #334155 !important;
+        }
+
+        body.docs-page-body.light-mode .arch-box ul li strong {
+            color: #0f172a !important;
+        }
+
+        body.docs-page-body.light-mode .doc-table th {
+            background: #f8fafc !important;
+            color: #0f172a !important;
+            border-bottom: 2px solid #e2e8f0 !important;
+        }
+
+        body.docs-page-body.light-mode .doc-table td {
+            background: #ffffff !important;
+            color: #334155 !important;
+            border-bottom: 1px solid #f1f5f9 !important;
+        }
+
+        body.docs-page-body.light-mode .doc-table tr:hover td {
+            background: rgba(99, 102, 241, 0.05) !important;
+        }
+
+        body.docs-page-body.light-mode .doc-table code {
+            background: #e0e7ff !important;
+            color: #3730a3 !important;
+            border: 1px solid #c7d2fe !important;
+        }
+
+        body.docs-page-body.light-mode .doc-code-wrapper {
+            background: #0f172a !important;
+            border: 1px solid #334155 !important;
+        }
+
+        body.docs-page-body.light-mode .doc-code-block {
+            background: #0f172a !important;
+            color: #f8fafc !important;
+        }
+
+        body.docs-page-body.light-mode .metric-card {
+            background: #f8fafc !important;
+            border: 1px solid #e2e8f0 !important;
+        }
+
+        body.docs-page-body.light-mode .docs-tabs-nav {
+            background: #e2e8f0 !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+
+        body.docs-page-body.light-mode .doc-tab-btn {
+            color: #475569 !important;
+        }
+
+        body.docs-page-body.light-mode .doc-tab-btn:hover {
+            color: #0f172a !important;
+            background: rgba(255, 255, 255, 0.6) !important;
+        }
+
+        body.docs-page-body.light-mode .theme-mode-pill {
+            background: #ffffff !important;
+            border-color: #cbd5e1 !important;
+        }
+
+        body.docs-page-body.light-mode .theme-tab-btn {
+            color: #64748b !important;
+        }
+
+        body.docs-page-body.light-mode .theme-tab-btn:hover {
+            color: #0f172a !important;
+        }
+
+        body.docs-page-body.light-mode .theme-tab-btn.active {
+            background: linear-gradient(135deg, #635bff, #4f46e5) !important;
+            color: #ffffff !important;
+        }
+
+        body.docs-page-body.light-mode .docs-footer {
+            background: #f8fafc !important;
+            border-top: 1px solid #e2e8f0 !important;
+            color: #64748b !important;
+        }
+
+        /* ========================================================
+           HIGH CONTRAST MODE (WCAG 2.1 AAA)
+           ======================================================== */
+        body.docs-page-body.high-contrast {
+            background: #000000 !important;
+            color: #ffff00 !important;
+        }
+
+        body.docs-page-body.high-contrast .docs-navbar,
+        body.docs-page-body.high-contrast .glass-card,
+        body.docs-page-body.high-contrast .docs-hero-bar,
+        body.docs-page-body.high-contrast .doc-section-card,
+        body.docs-page-body.high-contrast .doc-card,
+        body.docs-page-body.high-contrast .arch-box,
+        body.docs-page-body.high-contrast .doc-table-wrapper,
+        body.docs-page-body.high-contrast .doc-code-wrapper,
+        body.docs-page-body.high-contrast .voice-lexicon-box,
+        body.docs-page-body.high-contrast .metric-card {
+            background: #000000 !important;
+            border: 2px solid #ffff00 !important;
+            color: #ffff00 !important;
+            box-shadow: none !important;
+        }
+
+        body.docs-page-body.high-contrast h1,
+        body.docs-page-body.high-contrast h2,
+        body.docs-page-body.high-contrast h3,
+        body.docs-page-body.high-contrast h4,
+        body.docs-page-body.high-contrast h5,
+        body.docs-page-body.high-contrast p,
+        body.docs-page-body.high-contrast span,
+        body.docs-page-body.high-contrast li,
+        body.docs-page-body.high-contrast td,
+        body.docs-page-body.high-contrast th,
+        body.docs-page-body.high-contrast strong {
+            color: #ffff00 !important;
+        }
+
+        body.docs-page-body.high-contrast .doc-tab-btn.active,
+        body.docs-page-body.high-contrast .theme-tab-btn.active {
+            background: #ffff00 !important;
+            color: #000000 !important;
+            font-weight: 900 !important;
+        }
+
+        body.docs-page-body.high-contrast .badge-post,
+        body.docs-page-body.high-contrast .badge-get {
+            border: 1px solid #ffff00 !important;
+            color: #ffff00 !important;
+            background: #000000 !important;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 900px) {
+            .arch-flow-grid { grid-template-columns: 1fr; }
+            .arch-connector { transform: rotate(90deg); margin: 12px 0; }
+            .doc-grid-cards { grid-template-columns: repeat(2, 1fr); }
+            .doc-metrics-row { grid-template-columns: repeat(2, 1fr); }
+            .voice-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .doc-grid-cards { grid-template-columns: 1fr; }
+            .doc-metrics-row { grid-template-columns: 1fr; }
+            .docs-hero-bar { flex-direction: column; align-items: flex-start; }
+            .docs-hero-actions { width: 100%; justify-content: flex-start; }
+            .docs-navbar { flex-direction: column; gap: 14px; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body class="docs-page-body dark-mode">
+
+    <!-- Ambient Glowing Radial Mesh Orbs -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Top Sticky Navigation Header -->
+    <header class="docs-navbar">
+        <a href="/" class="docs-nav-brand">
+            <div class="docs-brand-logo">
+                <i class="fa-solid fa-hands-holding-circle"></i>
+            </div>
+            <div class="docs-brand-text">
+                <h1>Sahayak AI</h1>
+                <small>Official Project Documentation Portal</small>
+            </div>
+        </a>
+
+        <div class="docs-nav-actions">
+            <!-- Theme Selection Pill -->
+            <div class="theme-mode-pill" role="group" aria-label="Documentation Color Theme">
+                <button class="theme-tab-btn active" id="btnThemeDark" onclick="setDocTheme('dark')" title="Deep Cyber Dark Mode (Default)">
+                    <i class="fa-solid fa-moon"></i> Dark
+                </button>
+                <button class="theme-tab-btn" id="btnThemeLight" onclick="setDocTheme('light')" title="Crisp Light Mode">
+                    <i class="fa-solid fa-sun"></i> Light
+                </button>
+                <button class="theme-tab-btn" id="btnThemeContrast" onclick="setDocTheme('contrast')" title="WCAG 2.1 AAA High Contrast">
+                    <i class="fa-solid fa-circle-half-stroke"></i> Contrast
+                </button>
+            </div>
+
+            <!-- Back to App Link -->
+            <a href="/" class="nav-app-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Sahayak App</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Documentation Content Container -->
+    <main class="docs-main-wrapper">
+
+        <div class="docs-page-header">
+            <span class="section-tag"><i class="fa-solid fa-book-bookmark"></i> Engineering Blueprint</span>
+            <h2>Project Documentation & Technical Architecture</h2>
+            <p>Comprehensive system architecture, live multi-modal REST API specifications, assistive navigation engine, and developer guides for Sahayak AI.</p>
+        </div>
+
+        <!-- Docs Hero Bar (Status & Action Triggers) -->
+        <div class="docs-hero-bar glass-card">
+            <div class="docs-hero-left">
+                <div class="doc-status-badge">
+                    <span class="status-pulse-dot"></span>
+                    <span>System Status: <strong>Operational (FastAPI + TF.js + Bilingual Core)</strong></span>
+                </div>
+                <span class="doc-version-tag"><i class="fa-solid fa-code-commit"></i> v3.5 Enterprise</span>
+            </div>
+            <div class="docs-hero-actions">
+                <button class="doc-action-btn primary" onclick="downloadDocumentation()" title="Download Full Documentation as Markdown file">
+                    <i class="fa-solid fa-download"></i> Download .md
+                </button>
+                <button class="doc-action-btn secondary" id="copyDocsBtn" onclick="copyDocumentation()" title="Copy Markdown to Clipboard">
+                    <i class="fa-solid fa-copy"></i> Copy Markdown
+                </button>
+                <a href="/api/documentation" target="_blank" class="doc-action-btn outline" title="Open Raw JSON API Endpoint">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Raw API
+                </a>
+            </div>
+        </div>
+
+        <!-- Documentation Navigation Tabs -->
+        <div class="docs-tabs-nav" role="tablist" aria-label="Documentation Categories">
+            <button class="doc-tab-btn active" role="tab" aria-selected="true" id="tab-btn-overview" onclick="switchDocTab('overview')">
+                <i class="fa-solid fa-sitemap"></i>
+                <span>System Architecture</span>
+            </button>
+            <button class="doc-tab-btn" role="tab" aria-selected="false" id="tab-btn-api" onclick="switchDocTab('api')">
+                <i class="fa-solid fa-network-wired"></i>
+                <span>REST API Specification</span>
+            </button>
+            <button class="doc-tab-btn" role="tab" aria-selected="false" id="tab-btn-modules" onclick="switchDocTab('modules')">
+                <i class="fa-solid fa-cubes-stacked"></i>
+                <span>Assistive Modules</span>
+            </button>
+            <button class="doc-tab-btn" role="tab" aria-selected="false" id="tab-btn-manual" onclick="switchDocTab('manual')">
+                <i class="fa-solid fa-keyboard"></i>
+                <span>User Manual & Shortcuts</span>
+            </button>
+            <button class="doc-tab-btn" role="tab" aria-selected="false" id="tab-btn-setup" onclick="switchDocTab('setup')">
+                <i class="fa-solid fa-terminal"></i>
+                <span>Setup & Deployment</span>
+            </button>
+            <button class="doc-tab-btn" role="tab" aria-selected="false" id="tab-btn-readme" onclick="switchDocTab('readme')">
+                <i class="fa-solid fa-file-code"></i>
+                <span>Full README.md</span>
+            </button>
+        </div>
+
+        <!-- DOCUMENTATION CONTENT PANES -->
+        <div class="docs-content-container">
+
+            <!-- TAB 1: SYSTEM ARCHITECTURE & BLUEPRINT -->
+            <div class="doc-pane active" id="pane-overview" role="tabpanel" aria-labelledby="tab-btn-overview">
+                <div class="doc-section-card glass-card">
+                    <div class="doc-card-header">
+                        <h3><i class="fa-solid fa-compass-drafting"></i> Multi-Tier System Architecture</h3>
+                        <span class="doc-chip">Edge + Cloud Hybrid</span>
+                    </div>
+                    <p class="doc-lead">
+                        Sahayak AI is engineered as a privacy-preserving, hybrid edge-cloud assistive platform. High-frequency perception tasks (object detection, spatial proximity, and speech processing) execute locally on the client's edge hardware at 30+ FPS, while context reasoning, routing graphs, and conversational memory are handled by asynchronous Python FastAPI microservices.
+                    </p>
+
+                    <!-- Architecture Grid -->
+                    <div class="arch-flow-grid">
+                        <div class="arch-box edge-tier">
+                            <div class="arch-badge">Edge Layer 1</div>
+                            <h4><i class="fa-solid fa-eye"></i> Client Perception Tier</h4>
+                            <ul>
+                                <li><strong>TensorFlow.js COCO-SSD:</strong> 80-class real-time neural object detector running directly in WebGL context. Zero video bytes sent to server.</li>
+                                <li><strong>Web Speech API:</strong> Continuous speech recognition with dual-language inflection (English & हिन्दी).</li>
+                                <li><strong>3D Audio Synthesizer:</strong> Web Audio API spatial panner delivering binaural obstacle warnings.</li>
+                                <li><strong>Canvas 2D HUD:</strong> Hardware-accelerated bounding box overlay with dynamic collision proximity zones.</li>
+                            </ul>
+                        </div>
+
+                        <div class="arch-connector">
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                            <span>HTTP REST / JSON</span>
+                        </div>
+
+                        <div class="arch-box backend-tier">
+                            <div class="arch-badge">Backend Layer 2</div>
+                            <h4><i class="fa-solid fa-microchip"></i> FastAPI Intelligence Engine</h4>
+                            <ul>
+                                <li><strong>Multi-Turn Session Memory:</strong> Coreference resolution engine linking pronouns (<em>"it"</em>, <em>"this"</em>, <em>"ye"</em>) across turns.</li>
+                                <li><strong>Bilingual NLP Engine:</strong> Native Hindi translation engine + Wikipedia REST API fallback + safe math parser.</li>
+                                <li><strong>Dijkstra Graph Pathfinding:</strong> 3-floor multi-level campus graph with certified wheelchair ramp & elevator weights.</li>
+                                <li><strong>Regional Transit Router:</strong> OpenStreetMap Leaflet integration with comparative speed metrics (Fast vs. Step-Free).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Engineering Blueprint ASCII Flow -->
+                    <div class="doc-code-wrapper">
+                        <div class="code-header">
+                            <span><i class="fa-solid fa-diagram-project"></i> Architectural Data Flow Diagram</span>
+                            <button class="copy-small-btn" onclick="copySnippet('archDiagramCode')"><i class="fa-solid fa-copy"></i> Copy</button>
+                        </div>
+                        <pre class="doc-code-block" id="archDiagramCode"><code>┌────────────────────────────────────────────────────────────────────────┐
+│                        CLIENT BROWSER (EDGE TIER)                      │
+│  Camera Stream (WebRTC) ──► TF.js COCO-SSD (WebGL) ──► 30 FPS HUD BBox │
+│  Mic Audio (Web Speech) ──► SpeechRecognition [EN / HI] ───────────────┤
+│  Audio Synthesizer     ◄── Spatial Panner & Web Audio API Chimes      │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │ HTTP / JSON Payload
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│                     FASTAPI CORE SERVER (BACKEND TIER)                 │
+│  POST /ask        ──► Session Memory ──► Coreference ──► LLM / Wiki   │
+│  POST /route      ──► Dijkstra Engine ──► Floor 0/1/2 ──► Geo Transit  │
+│  POST /medicine   ──► Tesseract OCR ──► Regex Expiry Parser            │
+│  POST /emergency  ──► Security Broadcast ──► GPS Dispatch               │
+└────────────────────────────────────────────────────────────────────────┘</code></pre>
+                    </div>
+
+                    <!-- Core Technical Highlights -->
+                    <div class="doc-metrics-row">
+                        <div class="metric-card">
+                            <div class="metric-val">&lt; 35ms</div>
+                            <div class="metric-label">Local Collision Latency</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-val">100%</div>
+                            <div class="metric-label">Client-Side Video Privacy</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-val">0 Stairs</div>
+                            <div class="metric-label">Guaranteed Accessible Routing</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-val">Bilingual</div>
+                            <div class="metric-label">Hindi + English Seamless AI</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: REST API SPECIFICATION -->
+            <div class="doc-pane" id="pane-api" role="tabpanel" aria-labelledby="tab-btn-api">
+                <div class="doc-section-card glass-card">
+                    <div class="doc-card-header">
+                        <h3><i class="fa-solid fa-network-wired"></i> Complete REST API Reference (12 Endpoints)</h3>
+                        <span class="doc-chip">Base: http://127.0.0.1:8000</span>
+                    </div>
+                    <p class="doc-lead">
+                        All backend services are exposed via clean HTTP REST endpoints accepting JSON payloads or multipart form data. Responses are standardized JSON.
+                    </p>
+
+                    <!-- API Table -->
+                    <div class="doc-table-wrapper">
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>Endpoint</th>
+                                    <th>Description</th>
+                                    <th>Request Payload</th>
+                                    <th>Key Response Fields</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge-post">POST</span></td>
+                                    <td><code>/ask</code></td>
+                                    <td>Bilingual conversational AI assistant with multi-turn memory & coreference resolution.</td>
+                                    <td><code>{"question": "uses of paracetamol", "language": "hi", "history": []}</code></td>
+                                    <td><code>answer</code>, <code>language</code>, <code>confidence</code>, <code>source</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-post">POST</span></td>
+                                    <td><code>/set-language</code></td>
+                                    <td>Synchronizes active session language between client and server.</td>
+                                    <td><code>{"language": "hi"}</code></td>
+                                    <td><code>success: true</code>, <code>current_language: "hi"</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-post">POST</span></td>
+                                    <td><code>/route</code></td>
+                                    <td>Calculates dual Dijkstra navigation paths: Fastest vs. 100% Step-Free Accessible.</td>
+                                    <td><code>{"current": "Main Gate", "destination": "University Metro Station"}</code></td>
+                                    <td><code>fastest_route</code>, <code>accessible_route</code>, <code>comparison</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-get">GET</span></td>
+                                    <td><code>/regional-nodes</code></td>
+                                    <td>Returns all campus landmarks & regional city transit hubs with coordinates.</td>
+                                    <td><em>None</em></td>
+                                    <td><code>nodes</code>, <code>transit_hubs</code>, <code>status: 200</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-get">GET</span></td>
+                                    <td><code>/campus-facilities</code></td>
+                                    <td>Directory of accessible restrooms, elevators, tactile ramps & braille centers.</td>
+                                    <td><em>None</em></td>
+                                    <td><code>facilities: [...]</code>, <code>count</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-post">POST</span></td>
+                                    <td><code>/emergency</code></td>
+                                    <td>Dispatches SOS alert with real-time GPS coordinates to campus security.</td>
+                                    <td><code>{"name": "Rahul", "gps": {"lat": 28.545, "lng": 77.192}}</code></td>
+                                    <td><code>alert_id</code>, <code>status: "DISPATCHED"</code>, <code>contacts</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-post">POST</span></td>
+                                    <td><code>/scan-medicine</code></td>
+                                    <td>Neural OCR for pharmaceutical packaging, identifying drug name & expiry date.</td>
+                                    <td><code>FormData(file: &lt;image_blob&gt;)</code></td>
+                                    <td><code>drug_name</code>, <code>expiry_date</code>, <code>is_expired</code>, <code>dosage</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-post">POST</span></td>
+                                    <td><code>/recognize-face</code></td>
+                                    <td>Matches camera frame against registered friends and faculty database.</td>
+                                    <td><code>FormData(file: &lt;image_blob&gt;)</code></td>
+                                    <td><code>recognized: true</code>, <code>name</code>, <code>role</code>, <code>confidence</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-post">POST</span></td>
+                                    <td><code>/summarize-lecture</code></td>
+                                    <td>Processes classroom lecture transcripts into bulleted exam study notes.</td>
+                                    <td><code>{"transcript": "In today's lecture on algorithms..."}</code></td>
+                                    <td><code>summary</code>, <code>key_points: [...]</code>, <code>exam_topics</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-post">POST</span></td>
+                                    <td><code>/identify-currency-color</code></td>
+                                    <td>Recognizes paper currency denominations and dominant scene colors.</td>
+                                    <td><code>FormData(file: &lt;image_blob&gt;)</code></td>
+                                    <td><code>denomination</code>, <code>currency: "INR"</code>, <code>dominant_colors</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-post">POST</span></td>
+                                    <td><code>/surroundings-summary</code></td>
+                                    <td>Inspects floor tactile pavers, ambient light level, and tripping hazards.</td>
+                                    <td><code>FormData(file: &lt;image_blob&gt;)</code></td>
+                                    <td><code>lighting_condition</code>, <code>tactile_paving_detected</code>, <code>hazards</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-post">POST</span></td>
+                                    <td><code>/braille-translate</code></td>
+                                    <td>Translates plain English text into Unicode Grade-1 and Grade-2 Braille.</td>
+                                    <td><code>{"text": "Welcome to Sahayak AI"}</code></td>
+                                    <td><code>braille_unicode</code>, <code>dots_representation</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-get">GET</span></td>
+                                    <td><code>/api/health</code></td>
+                                    <td>Returns backend system uptime, active modules, and OCR readiness.</td>
+                                    <td><em>None</em></td>
+                                    <td><code>status: "online"</code>, <code>active_modules</code>, <code>version</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-get">GET</span></td>
+                                    <td><code>/api/documentation</code></td>
+                                    <td>Fetches project README documentation in markdown format.</td>
+                                    <td><em>None</em></td>
+                                    <td><code>success: true</code>, <code>markdown: "# 🤝 Sahayak..."</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: ASSISTIVE MODULES -->
+            <div class="doc-pane" id="pane-modules" role="tabpanel" aria-labelledby="tab-btn-modules">
+                <div class="doc-grid-cards">
+                    <div class="doc-card glass-card">
+                        <div class="doc-card-icon" style="color: #635bff;"><i class="fa-solid fa-radar"></i></div>
+                        <h4>1. AI Vision HUD & Spatial Audio</h4>
+                        <p>Uses COCO-SSD to track people, obstacles, chairs, and doors at 30+ FPS. Divides view into 3 safety zones: Danger (&lt;1.5m), Caution (1.5-2.5m), and Clear (&gt;2.5m). Triggers spatial 3D audio panned to the obstacle's real-world direction.</p>
+                    </div>
+
+                    <div class="doc-card glass-card">
+                        <div class="doc-card-icon" style="color: #10b981;"><i class="fa-solid fa-pills"></i></div>
+                        <h4>2. Clinical Medicine & Expiry AI</h4>
+                        <p>Integrates client and server OCR engines with specialized pharmaceutical regular expressions. Detects manufacturing dates, expiry dates (e.g. <code>EXP: 08/26</code>), and drug names. Plays an immediate urgent audible alarm if expired.</p>
+                    </div>
+
+                    <div class="doc-card glass-card">
+                        <div class="doc-card-icon" style="color: #f59e0b;"><i class="fa-solid fa-route"></i></div>
+                        <h4>3. Dual-Mode Accessible Navigation</h4>
+                        <p>Combines a multi-floor vector campus blueprint with an interactive Leaflet OpenStreetMap. Compares <strong>⚡ Fastest Route</strong> against <strong>🛡️ 100% Step-Free Accessible Route</strong> with turn-by-turn guidance and speed metrics.</p>
+                    </div>
+
+                    <div class="doc-card glass-card">
+                        <div class="doc-card-icon" style="color: #8b5cf6;"><i class="fa-solid fa-language"></i></div>
+                        <h4>4. Bilingual Coreference Conversational AI</h4>
+                        <p>Universal assistant supporting fluent English and authentic Hindi. Features server and client session state memory with coreference resolution so follow-up questions (<em>"explain it more"</em>, <em>"hindi me batao"</em>) retain full context.</p>
+                    </div>
+
+                    <div class="doc-card glass-card">
+                        <div class="doc-card-icon" style="color: #ec4899;"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <h4>5. Classroom Lecture Transcriber</h4>
+                        <p>High-contrast, large-font live speech-to-text captioning for deaf or hard-of-hearing students. Includes one-click AI note generation that extracts key concepts, formulas, and exam prep bullet points.</p>
+                    </div>
+
+                    <div class="doc-card glass-card">
+                        <div class="doc-card-icon" style="color: #ef4444;"><i class="fa-solid fa-shield-heart"></i></div>
+                        <h4>6. Motion Sensor Fall & SOS Dispatch</h4>
+                        <p>Continuously monitors device accelerometer and gyroscope data for high-G impact signatures. Triggers an audible 15-second abort countdown before broadcasting SOS coordinates to campus security.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: USER MANUAL & SHORTCUTS -->
+            <div class="doc-pane" id="pane-manual" role="tabpanel" aria-labelledby="tab-btn-manual">
+                <div class="doc-section-card glass-card">
+                    <div class="doc-card-header">
+                        <h3><i class="fa-solid fa-keyboard"></i> Assistive User Manual & Quick Controls</h3>
+                        <span class="doc-chip">WCAG 2.1 AA Compliant</span>
+                    </div>
+                    <p class="doc-lead">
+                        Sahayak AI is operable via keyboard shortcuts, voice dictation, screen readers (NVDA/JAWS), or tactile switches.
+                    </p>
+
+                    <!-- Shortcut Matrix Table -->
+                    <div class="doc-table-wrapper">
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th>Key Combination</th>
+                                    <th>Function</th>
+                                    <th>Scope / Context</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><kbd>Alt</kbd> + <kbd>V</kbd></td>
+                                    <td>Toggle Voice Assistant (Speech Input)</td>
+                                    <td>Global (Any screen)</td>
+                                </tr>
+                                <tr>
+                                    <td><kbd>Alt</kbd> + <kbd>S</kbd></td>
+                                    <td>Stop / Mute Ongoing Speech Synthesis</td>
+                                    <td>Global (Immediate mute)</td>
+                                </tr>
+                                <tr>
+                                    <td><kbd>Alt</kbd> + <kbd>M</kbd></td>
+                                    <td>Launch Medicine & Expiry Scanner</td>
+                                    <td>Vision / Camera section</td>
+                                </tr>
+                                <tr>
+                                    <td><kbd>Alt</kbd> + <kbd>C</kbd></td>
+                                    <td>Toggle High Contrast View (Yellow on Black)</td>
+                                    <td>Global Viewport</td>
+                                </tr>
+                                <tr>
+                                    <td><kbd>Alt</kbd> + <kbd>N</kbd></td>
+                                    <td>Navigate to Accessible Map & Find Route</td>
+                                    <td>Navigation section</td>
+                                </tr>
+                                <tr>
+                                    <td><kbd>Alt</kbd> + <kbd>P</kbd></td>
+                                    <td>Open Project Documentation Page</td>
+                                    <td>Documentation Portal</td>
+                                </tr>
+                                <tr>
+                                    <td><kbd>Alt</kbd> + <kbd>B</kbd></td>
+                                    <td>Open Braille Translator Modal</td>
+                                    <td>Braille Converter Tool</td>
+                                </tr>
+                                <tr>
+                                    <td><kbd>Alt</kbd> + <kbd>H</kbd></td>
+                                    <td>Open Quick Accessibility Help Dialog</td>
+                                    <td>Help overlay</td>
+                                </tr>
+                                <tr>
+                                    <td><kbd>Esc</kbd></td>
+                                    <td>Close any active modal / Stop Audio</td>
+                                    <td>All open dialogs</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Voice Commands Lexicon -->
+                    <div class="voice-lexicon-box">
+                        <h4><i class="fa-solid fa-microphone-lines"></i> Sample Voice Commands (EN & हिन्दी)</h4>
+                        <div class="voice-grid">
+                            <div class="voice-col">
+                                <h5>English Voice Prompts:</h5>
+                                <ul>
+                                    <li><em>"Where is the Central Library?"</em></li>
+                                    <li><em>"Find step-free wheelchair route to Metro Station."</em></li>
+                                    <li><em>"Scan this medicine for expiration date."</em></li>
+                                    <li><em>"Summarize the lecture notes."</em></li>
+                                    <li><em>"Who is standing in front of me?"</em></li>
+                                </ul>
+                            </div>
+                            <div class="voice-col">
+                                <h5>हिन्दी आवाज़ निर्देश:</h5>
+                                <ul>
+                                    <li><em>"लाइब्रेरी जाने का सुगम रास्ता बताओ।"</em></li>
+                                    <li><em>"यूनिवर्सिटी मेट्रो स्टेशन का व्हीलचेयर रूट दिखाओ।"</em></li>
+                                    <li><em>"यह दवा कब एक्सपायर होगी?"</em></li>
+                                    <li><em>"कक्षा के नोट्स का सारांश बनाओ।"</em></li>
+                                    <li><em>"मेरे सामने कौन खड़ा है?"</em></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: SETUP & DEPLOYMENT -->
+            <div class="doc-pane" id="pane-setup" role="tabpanel" aria-labelledby="tab-btn-setup">
+                <div class="doc-section-card glass-card">
+                    <div class="doc-card-header">
+                        <h3><i class="fa-solid fa-terminal"></i> Installation & Local Deployment Guide</h3>
+                        <span class="doc-chip">Zero-Config Standalone</span>
+                    </div>
+                    <p class="doc-lead">
+                        Sahayak AI runs locally on Windows, macOS, or Linux. The unified server script delivers the FastAPI backend and responsive HTML5 frontend simultaneously.
+                    </p>
+
+                    <!-- Code block 1: Clone and install -->
+                    <div class="doc-code-wrapper">
+                        <div class="code-header">
+                            <span><i class="fa-brands fa-python"></i> Step 1: Install Dependencies</span>
+                            <button class="copy-small-btn" onclick="copySnippet('setupStep1')"><i class="fa-solid fa-copy"></i> Copy</button>
+                        </div>
+                        <pre class="doc-code-block" id="setupStep1"><code># Clone repository
+git clone https://github.com/sahayak-ai/sahayak.git
+cd sahayak-AI_project-main/sahayak-AI_project-main
+
+# Install required Python packages
+pip install -r backend/requirements.txt</code></pre>
+                    </div>
+
+                    <!-- Code block 2: Run server -->
+                    <div class="doc-code-wrapper">
+                        <div class="code-header">
+                            <span><i class="fa-solid fa-play"></i> Step 2: Launch Server</span>
+                            <button class="copy-small-btn" onclick="copySnippet('setupStep2')"><i class="fa-solid fa-copy"></i> Copy</button>
+                        </div>
+                        <pre class="doc-code-block" id="setupStep2"><code># Start unified server with hot-reload
+python start_server.py
+
+# Server is live at:
+# Web Interface: http://127.0.0.1:8000
+# OpenAPI Docs:   http://127.0.0.1:8000/docs</code></pre>
+                    </div>
+
+                    <!-- Environment Variables -->
+                    <h4><i class="fa-solid fa-sliders"></i> Optional Environment Variables (.env)</h4>
+                    <div class="doc-table-wrapper">
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th>Variable</th>
+                                    <th>Default</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>OPENAI_API_KEY</code></td>
+                                    <td><em>None (Local Fallback)</em></td>
+                                    <td>Cloud LLM reasoning. If omitted, built-in offline NLP & Wikipedia APIs are used.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>TESSERACT_PATH</code></td>
+                                    <td><code>C:\Program Files\Tesseract-OCR\tesseract.exe</code></td>
+                                    <td>Path to local Tesseract OCR engine executable.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>PORT</code></td>
+                                    <td><code>8000</code></td>
+                                    <td>Web server port.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 6: FULL README.MD VIEWER -->
+            <div class="doc-pane" id="pane-readme" role="tabpanel" aria-labelledby="tab-btn-readme">
+                <div class="doc-section-card glass-card">
+                    <div class="doc-card-header">
+                        <h3><i class="fa-solid fa-file-code"></i> Live Repository README.md Viewer</h3>
+                        <div class="doc-header-actions">
+                            <button class="doc-action-btn primary small" onclick="downloadDocumentation()"><i class="fa-solid fa-download"></i> Download</button>
+                            <button class="doc-action-btn secondary small" onclick="copyDocumentation()"><i class="fa-solid fa-copy"></i> Copy</button>
+                        </div>
+                    </div>
+
+                    <!-- Markdown Viewer Container -->
+                    <div class="markdown-reader-box" id="markdownReaderBox">
+                        <pre id="rawMarkdownContent" class="doc-code-block markdown-view"><code>Loading project documentation...</code></pre>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="docs-footer">
+        <p>
+            <strong>Sahayak AI</strong> &bull; Next-Gen Multi-Modal Accessibility Platform &bull; 
+            <a href="/">Launch App</a> &bull; 
+            <a href="/api/documentation" target="_blank">Raw API JSON</a>
+        </p>
+        <p style="margin-top: 6px; font-size: 11px;">Designed with WCAG 2.1 AA accessibility standards &bull; Zero Cloud Dependency Fallbacks</p>
+    </footer>
+
+    <!-- Standalone Script for Documentation Page -->
+    <script>
+        const API_BASE = "";
+        let projectDocMarkdown = "";
+
+        // Tab Switcher
+        function switchDocTab(tabName) {
+            const tabButtons = document.querySelectorAll(".doc-tab-btn");
+            tabButtons.forEach(btn => {
+                btn.classList.remove("active");
+                btn.setAttribute("aria-selected", "false");
+            });
+
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.add("active");
+                activeBtn.setAttribute("aria-selected", "true");
+            }
+
+            const panes = document.querySelectorAll(".doc-pane");
+            panes.forEach(pane => pane.classList.remove("active"));
+
+            const activePane = document.getElementById(`pane-${tabName}`);
+            if (activePane) {
+                activePane.classList.add("active");
+            }
+
+            if (tabName === "readme" && !projectDocMarkdown) {
+                loadDocumentationFromApi();
+            }
+        }
+
+        // Theme Switcher: 'dark', 'light', 'contrast'
+        function setDocTheme(theme) {
+            document.body.classList.remove("dark-mode", "light-mode", "high-contrast");
+            
+            const btnDark = document.getElementById("btnThemeDark");
+            const btnLight = document.getElementById("btnThemeLight");
+            const btnContrast = document.getElementById("btnThemeContrast");
+
+            [btnDark, btnLight, btnContrast].forEach(btn => btn && btn.classList.remove("active"));
+
+            if (theme === "light") {
+                document.body.classList.add("light-mode");
+                if (btnLight) btnLight.classList.add("active");
+                localStorage.setItem("sahayak_doc_theme", "light");
+            } else if (theme === "contrast") {
+                document.body.classList.add("high-contrast");
+                if (btnContrast) btnContrast.classList.add("active");
+                localStorage.setItem("sahayak_doc_theme", "contrast");
+            } else {
+                // Default Dark Mode
+                document.body.classList.add("dark-mode");
+                if (btnDark) btnDark.classList.add("active");
+                localStorage.setItem("sahayak_doc_theme", "dark");
+            }
+        }
+
+        async function loadDocumentationFromApi() {
+            const container = document.getElementById("rawMarkdownContent");
+            try {
+                const res = await fetch(`${API_BASE}/api/documentation`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.success && data.markdown) {
+                        projectDocMarkdown = data.markdown;
+                        if (container) container.textContent = projectDocMarkdown;
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.warn("Doc fetch notice:", err);
+            }
+
+            if (!projectDocMarkdown) {
+                projectDocMarkdown = `# 🤝 Sahayak AI - Next-Generation Multi-Modal Assistive Platform\n\n> Empowering complete academic and daily-living independence through multi-modal artificial intelligence.`;
+                if (container) container.textContent = projectDocMarkdown;
+            }
+        }
+
+        function copyDocumentation() {
+            const textToCopy = projectDocMarkdown || (document.getElementById("rawMarkdownContent") ? document.getElementById("rawMarkdownContent").textContent : "");
+            if (!textToCopy) {
+                loadDocumentationFromApi().then(() => copyDocumentation());
+                return;
+            }
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const copyBtn = document.getElementById("copyDocsBtn");
+                if (copyBtn) {
+                    const originalHTML = copyBtn.innerHTML;
+                    copyBtn.innerHTML = `<i class="fa-solid fa-check"></i> Copied!`;
+                    copyBtn.style.background = "#10b981";
+                    copyBtn.style.color = "#ffffff";
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalHTML;
+                        copyBtn.style.background = "";
+                        copyBtn.style.color = "";
+                    }, 2500);
+                }
+            });
+        }
+
+        function downloadDocumentation() {
+            const textToDownload = projectDocMarkdown || (document.getElementById("rawMarkdownContent") ? document.getElementById("rawMarkdownContent").textContent : "");
+            const blob = new Blob([textToDownload || "Sahayak AI Documentation"], { type: "text/markdown;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "sahayak-ai-documentation.md";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function copySnippet(elementId) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const text = el.innerText || el.textContent;
+            navigator.clipboard.writeText(text);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("sahayak_doc_theme") || "dark";
+            setDocTheme(savedTheme);
+            loadDocumentationFromApi();
+        });
+    </script>
+</body>
+</html>

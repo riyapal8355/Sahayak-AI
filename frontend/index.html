@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahayak AI - Next-Gen Multi-Modal Accessibility Platform</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css?v=4.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Leaflet.js OpenStreetMap for Wider City & Regional Routing -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- High-Accuracy Client-Side AI Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+
+<body>
+
+<!-- Ambient Glow Background Canvas -->
+<div class="ambient-glow glow-1"></div>
+<div class="ambient-glow glow-2"></div>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="logo">
+        <div class="logo-icon-wrap">
+            <i class="fa-solid fa-hands-helping" aria-hidden="true"></i>
+        </div>
+        <div class="logo-text">
+            <span>Sahayak AI</span>
+            <small>Next-Gen Accessibility Platform</small>
+        </div>
+    </div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#assistant">Vision HUD</a>
+        <a href="#classroom">Classroom</a>
+        <a href="#navigation">Navigation</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#profile">Profile</a>
+        <a href="/docs.html" target="_blank" rel="noopener noreferrer" class="nav-doc-link" title="Open Project Documentation in new tab"><i class="fa-solid fa-book-open"></i> Docs <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px; margin-left: 3px; opacity: 0.85;"></i></a>
+    </div>
+
+    <!-- Accessibility Tools & Quick Controls -->
+    <div class="nav-actions">
+        <div class="access-controls">
+            <!-- Audio FX Toggle -->
+            <button class="access-btn" id="soundToggle" onclick="toggleSoundFX()" title="Toggle Audio Chimes" aria-label="Toggle Audio Cues">
+                <i class="fa-solid fa-volume-high" id="soundIcon"></i>
+            </button>
+            
+            <!-- High Contrast Toggle -->
+            <button class="access-btn" id="contrastToggle" onclick="toggleContrast()" title="Toggle High Contrast Mode" aria-label="Toggle High Contrast">
+                <i class="fa-solid fa-circle-half-stroke"></i>
+                <span class="btn-text">Contrast</span>
+            </button>
+
+            <!-- 3D Spatial Audio & Haptics Toggle -->
+            <button class="access-btn" id="spatialAudioToggle" onclick="toggleSpatialAudio()" title="Toggle 3D Binaural Audio & Haptic Feedback" aria-label="Toggle 3D Audio">
+                <i class="fa-solid fa-headphones"></i>
+                <span class="btn-text" id="spatialAudioText">3D Audio</span>
+            </button>
+
+            <!-- Live Braille Translator -->
+            <button class="access-btn" onclick="openBrailleModal()" title="Open Braille Translator" aria-label="Braille Translator">
+                <i class="fa-solid fa-braille"></i>
+                <span class="btn-text">Braille</span>
+            </button>
+
+            <!-- Face Memory Modal Trigger -->
+            <button class="access-btn" onclick="openFaceMemoryModal()" title="Familiar Faces Memory" aria-label="Familiar Faces">
+                <i class="fa-solid fa-user-group"></i>
+                <span class="btn-text">Faces</span>
+            </button>
+            
+            <!-- Keyboard Shortcuts Guide -->
+            <button class="access-btn" onclick="openKeyboardHelp()" title="Keyboard Shortcuts (Alt+Key)" aria-label="Keyboard Shortcuts">
+                <i class="fa-solid fa-keyboard"></i>
+            </button>
+
+            <!-- Font Sizing -->
+            <button class="access-btn font-btn" onclick="adjustFontSize(-1)" title="Decrease Text Size">A-</button>
+            <button class="access-btn font-btn" onclick="adjustFontSize(1)" title="Increase Text Size">A+</button>
+        </div>
+
+        <button class="help-btn" onclick="openHelp()" aria-label="Emergency SOS">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span>SOS / Help</span>
+        </button>
+    </div>
+</nav>
+
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag-pill">
+            <span class="pulse-dot"></span>
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Daily Living & Academic Assistive Suite</span>
+        </div>
+
+        <h1>
+            Complete Independence
+            <span class="gradient-text">Through Assistive AI</span>
+        </h1>
+
+        <p>
+            Real-time obstacle HUD, medicine & expiry verification, familiar faces recognition,
+            live classroom lecture transcription with auto-study notes, and Dijkstra step-free navigation.
+        </p>
+
+        <div class="hero-buttons">
+            <button class="primary-btn glow-btn" onclick="scrollAssistant()">
+                <i class="fa-solid fa-radar"></i>
+                Launch Vision HUD
+            </button>
+
+            <button class="secondary-btn glass-btn" onclick="scrollToClassroom()">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                Classroom Transcriber
+            </button>
+        </div>
+
+        <!-- Quick Stats Banner -->
+        <div class="quick-stats">
+            <div class="stat-item">
+                <strong>100%</strong>
+                <span>Step-Free Routing</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <strong>Safety First</strong>
+                <span>Medicine & Expiry AI</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <strong>Academic AI</strong>
+                <span>Live Notes Scribe</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Hero Card -->
+    <div class="hero-card glass-card">
+        <div class="ai-circle-wrap">
+            <div class="ai-circle">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+            <div class="radar-ring ring-1"></div>
+            <div class="radar-ring ring-2"></div>
+        </div>
+
+        <h3>Sahayak Intelligence</h3>
+        <p>Multi-Modal Vision &bull; Medicine AI &bull; Audio Compass</p>
+        
+        <div class="status-badge" id="systemStatusBadge">
+            <span class="live-indicator"></span>
+            <span id="systemStatusText">Assistive Core v3.5 Active</span>
+        </div>
+
+        <div class="hero-features-preview">
+            <span class="chip"><i class="fa-solid fa-pills"></i> Medicine Expiry</span>
+            <span class="chip"><i class="fa-solid fa-user-check"></i> Face Memory</span>
+            <span class="chip"><i class="fa-solid fa-compass"></i> Audio Compass</span>
+            <span class="chip"><i class="fa-solid fa-file-pen"></i> Auto Notes</span>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+<section class="section" id="features">
+    <div class="section-title">
+        <span class="section-sub">ASSISTIVE SUITE</span>
+        <h2>Comprehensive Daily & Academic Support</h2>
+        <p>
+            Eliminating accessibility friction across health safety, classroom learning, and navigation.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+        <!-- MEDICINE SCANNER -->
+        <div class="feature-card glass-card">
+            <div class="feature-icon icon-med">
+                <i class="fa-solid fa-pills"></i>
+            </div>
+            <h3>Medicine & Expiry Scanner</h3>
+            <p>
+                Reads prescription pill strips and bottles to announce dosage, drug category, and expiry status alerts.
+            </p>
+            <button onclick="openAssistant('medicine')">
+                Verify Medicine <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- FAMILIAR FACES -->
+        <div class="feature-card glass-card">
+            <div class="feature-icon icon-face">
+                <i class="fa-solid fa-user-tag"></i>
+            </div>
+            <h3>Familiar Faces Memory</h3>
+            <p>
+                Remembers campus friends, roommates, and professors. Identifies them by name when they approach you.
+            </p>
+            <button onclick="openFaceMemoryModal()">
+                Manage Faces <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- CLASSROOM LECTURES -->
+        <div class="feature-card glass-card">
+            <div class="feature-icon icon-lecture">
+                <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <h3>Classroom Transcriber</h3>
+            <p>
+                Live high-contrast subtitles for lectures with one-click automatic study notes and revision bullet extraction.
+            </p>
+            <a href="#classroom">
+                Open Scribe <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <!-- ACCESSIBLE COMPASS -->
+        <div class="feature-card glass-card">
+            <div class="feature-icon icon-compass">
+                <i class="fa-solid fa-compass"></i>
+            </div>
+            <h3>Accessible Audio Compass</h3>
+            <p>
+                Calculates magnetic orientation and announces building directions at clock positions ("Library at 12 o'clock").
+            </p>
+            <button onclick="openCompassModal()">
+                Open Compass <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- DIJKSTRA ROUTING -->
+        <div class="feature-card glass-card">
+            <div class="feature-icon icon-route">
+                <i class="fa-solid fa-route"></i>
+            </div>
+            <h3>Dijkstra Step-Free Routing</h3>
+            <p>
+                Shortest accessible paths with ramp inclinations, elevator locations, and tactile paving prioritization.
+            </p>
+            <a href="#navigation">
+                Navigate Campus <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <!-- CURRENCY & COLOR -->
+        <div class="feature-card glass-card">
+            <div class="feature-icon icon-rupee">
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+            </div>
+            <h3>Currency & Color Reader</h3>
+            <p>
+                Identifies Indian banknotes (₹10 to ₹500) and extracts dominant object/clothing color shades.
+            </p>
+            <button onclick="openAssistant('currency')">
+                Scan Banknote <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= ASSISTANT (VISION + MEDICINE + OCR + CHAT) ================= -->
+<section class="assistant-section" id="assistant">
+    <div class="section-title">
+        <span class="section-sub text-glow">VISION & SAFETY HUD</span>
+        <h2>Vision, Medicine & Face Scanner</h2>
+        <p>
+            Multi-modal camera HUD with low-vision zoom, obstacle collision alerts, and medicine verification.
+        </p>
+    </div>
+
+    <div class="assistant-container">
+        <!-- CAMERA & SCANNER HUD WRAPPER -->
+        <div class="camera-wrapper">
+            <!-- Proximity Status Banner -->
+            <div id="proximityAlert" class="proximity-banner clear">
+                <i class="fa-solid fa-shield-check" id="proximityIcon"></i>
+                <span id="proximityText">Live Vision: Standby</span>
+            </div>
+
+            <!-- LOW-VISION DIGITAL MAGNIFIER & CONTRAST TOOLBAR -->
+            <div class="magnifier-bar glass-card">
+                <div class="zoom-group">
+                    <label for="cameraZoom"><i class="fa-solid fa-magnifying-glass-plus"></i> Zoom: <span id="zoomVal">1.0x</span></label>
+                    <input type="range" id="cameraZoom" min="1.0" max="4.0" step="0.2" value="1.0" oninput="updateCameraZoom(this.value)">
+                </div>
+                <div class="contrast-presets">
+                    <button class="preset-btn active" onclick="setCameraFilter('normal')">Normal</button>
+                    <button class="preset-btn" onclick="setCameraFilter('yellow-black')">Yellow/Black</button>
+                    <button class="preset-btn" onclick="setCameraFilter('invert')">Invert</button>
+                    <button class="preset-btn" onclick="setCameraFilter('sharpen')">Sharpen</button>
+                </div>
+            </div>
+
+            <div class="camera-box glass-card" id="cameraBoxContainer">
+                <video id="camera" autoplay playsinline></video>
+                <canvas id="detectionCanvas"></canvas>
+                <canvas id="canvas"></canvas>
+                
+                <!-- Laser Scanner Sweep Line -->
+                <div class="laser-scanner" id="laserScanner"></div>
+
+                <!-- Precision HUD Reticle Corners -->
+                <div class="hud-reticle" id="hudReticle">
+                    <div class="hud-corner top-left"></div>
+                    <div class="hud-corner top-right"></div>
+                    <div class="hud-corner bottom-left"></div>
+                    <div class="hud-corner bottom-right"></div>
+                    <div class="hud-center-cross"></div>
+                </div>
+
+                <img id="capturedImage" alt="Captured preview" style="display:none; width:100%; max-height:340px; object-fit:contain; border-radius:12px; margin: 8px 0; z-index: 5;">
+
+                <div class="camera-placeholder" id="cameraPlaceholder">
+                    <div class="cam-icon-ring">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <h3>Precision Camera HUD</h3>
+                    <p>Start camera to enable obstacle tracking, medicine scanning, face recognition, or OCR.</p>
+                </div>
+
+                <!-- Hidden file input for uploading images -->
+                <input type="file" id="docFileInput" accept="image/*" style="display:none;" onchange="handleFileUpload(event)">
+
+                <div class="camera-buttons">
+                    <button onclick="startCamera()" id="btnStartCamera" class="hud-btn" title="Start live camera feed (Alt+C)">
+                        <i class="fa-solid fa-video"></i> Camera
+                    </button>
+                    <button onclick="toggleLiveDetection()" id="btnLiveDetection" class="hud-btn detection-toggle-btn" title="Toggle Real-Time AI Obstacle Detection">
+                        <i class="fa-solid fa-radar"></i> Live Obstacles: OFF
+                    </button>
+                    <button onclick="scanMedicine()" id="btnMedicine" class="hud-btn med-btn" title="Verify Medicine & Expiry (Alt+M)">
+                        <i class="fa-solid fa-pills"></i> Medicine
+                    </button>
+                    <button onclick="recognizeApproachingPerson()" id="btnFace" class="hud-btn face-btn" title="Identify Approaching Friends">
+                        <i class="fa-solid fa-user-check"></i> Identify Person
+                    </button>
+                    <button onclick="captureForDocument()" id="btnScanDoc" class="hud-btn doc-btn" title="Scan document with OCR (Alt+D)">
+                        <i class="fa-solid fa-file-invoice"></i> Scan Doc
+                    </button>
+                    <button onclick="identifyCurrencyAndColor()" id="btnCurrency" class="hud-btn rupee-btn" title="Identify Banknotes and Colors">
+                        <i class="fa-solid fa-indian-rupee-sign"></i> Currency
+                    </button>
+                    <button onclick="inspectSurroundings()" id="btnSurroundings" class="hud-btn surroundings-btn" title="Inspect lighting, walking surface, and doorways">
+                        <i class="fa-solid fa-eye"></i> Surroundings
+                    </button>
+                    <button onclick="document.getElementById('docFileInput').click()" id="btnUploadDoc" class="hud-btn upload-btn" title="Upload from gallery">
+                        <i class="fa-solid fa-upload"></i> Upload
+                    </button>
+                </div>
+            </div>
+
+            <!-- SURROUNDINGS & SURFACE RESULT CARD -->
+            <div class="surroundings-card glass-card" id="surroundingsCard" style="display:none;">
+                <div class="surroundings-header">
+                    <span><i class="fa-solid fa-compass-drafting"></i> Surroundings & Surface Safety</span>
+                    <button onclick="closeSurroundingsCard()" class="icon-btn">✕</button>
+                </div>
+                <div class="surroundings-metrics">
+                    <div class="surroundings-metric">
+                        <span class="metric-label"><i class="fa-solid fa-sun"></i> Ambient Light</span>
+                        <strong id="surroundingsLight">Optimal (320 Lux)</strong>
+                    </div>
+                    <div class="surroundings-metric">
+                        <span class="metric-label"><i class="fa-solid fa-shoe-prints"></i> Surface Traction</span>
+                        <strong id="surroundingsSurface">Tactile Pavers</strong>
+                    </div>
+                    <div class="surroundings-metric">
+                        <span class="metric-label"><i class="fa-solid fa-door-open"></i> Hallway Passage</span>
+                        <strong id="surroundingsPassage">Clear Corridor Ahead</strong>
+                    </div>
+                </div>
+                <div class="surroundings-advice" id="surroundingsAdvice"></div>
+                <div class="surroundings-actions">
+                    <button onclick="speakSurroundingsResult()"><i class="fa-solid fa-volume-high"></i> Listen Overview</button>
+                </div>
+            </div>
+
+            <!-- MEDICINE RESULT CARD -->
+            <div class="medicine-card glass-card" id="medicineCard" style="display:none;">
+                <div class="med-header">
+                    <span><i class="fa-solid fa-pills"></i> Medicine Safety Report</span>
+                    <button onclick="closeMedicineCard()" class="icon-btn">✕</button>
+                </div>
+                <div class="med-body" id="medicineDetails">Analyzing medicine...</div>
+                <div class="med-actions">
+                    <button onclick="speakMedicineResult()"><i class="fa-solid fa-volume-high"></i> Read Details</button>
+                </div>
+            </div>
+
+            <!-- CURRENCY & COLOR RESULT CARD -->
+            <div class="currency-card glass-card" id="currencyCard" style="display:none;">
+                <div class="currency-header">
+                    <span><i class="fa-solid fa-indian-rupee-sign"></i> Banknote & Color Inspection</span>
+                    <button onclick="closeCurrencyCard()" class="icon-btn">✕</button>
+                </div>
+                <div class="currency-body">
+                    <div class="color-swatch-circle" id="colorSwatch"></div>
+                    <div class="currency-details" id="currencyDetails">Analyzing...</div>
+                </div>
+                <div class="currency-actions">
+                    <button onclick="speakCurrencyResult()"><i class="fa-solid fa-volume-high"></i> Listen Details</button>
+                </div>
+            </div>
+
+            <!-- SMART READER OCR RESULT CARD -->
+            <div class="ocr-card glass-card" id="ocrCard" style="display:none;">
+                <div class="ocr-header">
+                    <span><i class="fa-solid fa-file-lines"></i> Extracted Document Text</span>
+                    <button onclick="closeOCRCard()" class="icon-btn">✕</button>
+                </div>
+                <div class="ocr-content" id="ocrText">No text extracted.</div>
+                
+                <div class="ocr-toolbar">
+                    <div class="speech-speed-ctrl">
+                        <label for="speechRate"><i class="fa-solid fa-gauge-high"></i> Speed: <span id="speedVal">1.0x</span></label>
+                        <input type="range" id="speechRate" min="0.7" max="1.5" step="0.1" value="1.0" oninput="updateSpeechRate(this.value)">
+                    </div>
+                    <div class="ocr-actions">
+                        <button onclick="speakOCRText()"><i class="fa-solid fa-volume-high"></i> Read Aloud</button>
+                        <button onclick="translateExtractedText()"><i class="fa-solid fa-language"></i> Translate</button>
+                        <button onclick="summarizeExtractedText()"><i class="fa-solid fa-list-check"></i> 3 Key Points</button>
+                        <button onclick="copyOCRText()"><i class="fa-solid fa-copy"></i> Copy</button>
+                    </div>
+                </div>
+
+                <div id="summaryBox" class="summary-box" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- AI CONVERSATION BOX WITH GLOWING AUDIO VISUALIZER -->
+        <div class="response-box glass-card">
+            <div class="response-header">
+                <div class="assistant-id">
+                    <div class="bot-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div>
+                        <strong>Sahayak Assistant</strong>
+                        <span class="bot-status"><span class="tiny-dot"></span> Multi-Modal AI Active</span>
+                    </div>
+                </div>
+
+                <!-- Glowing Audio Waveform Visualizer -->
+                <canvas id="audioVisualizer" width="120" height="32" title="Audio Spectrum Visualizer"></canvas>
+            </div>
+
+            <!-- Interactive Quick Prompt Chips -->
+            <div class="prompt-chips-bar">
+                <button class="prompt-chip" onclick="quickPrompt('Scan medicine for expiry')">Scan Medicine</button>
+                <button class="prompt-chip" onclick="quickPrompt('Who is in front of me?')">Who is in front?</button>
+                <button class="prompt-chip" onclick="quickPrompt('Where is the nearest ramp?')">Nearest Ramp</button>
+                <button class="prompt-chip" onclick="quickPrompt('Where is Central Library?')">Where is Library?</button>
+            </div>
+
+            <div class="conversation" id="conversation" role="log" aria-live="polite">
+                <div class="ai-message">
+                    <strong>Namaste! Hello!</strong> I am Sahayak AI.
+                    <br><br>
+                    • Use <strong>Medicine</strong> to verify tablet names and expiry dates.<br>
+                    • Click <strong>Identify Person</strong> to announce approaching campus friends.<br>
+                    • Use <strong>Classroom Transcriber</strong> below for live lecture notes.<br>
+                    • Press <kbd>Alt+V</kbd> for instant voice commands.
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="chat-lang-toggle" title="Chat & Voice Language / भाषा चुनें" role="radiogroup" aria-label="Language options">
+                    <button type="button" class="lang-pill active" id="langBtnEn" onclick="setChatLanguage('en')" aria-label="English Language"><i class="fa-solid fa-globe"></i> EN</button>
+                    <button type="button" class="lang-pill" id="langBtnHi" onclick="setChatLanguage('hi')" aria-label="Hindi Language"><span style="font-size:14px;">🇮🇳</span> हिन्दी</button>
+                </div>
+                <input
+                    type="text"
+                    id="questionInput"
+                    placeholder="Ask something or speak a command ('Check medicine', 'Library')..."
+                    aria-label="Ask Sahayak something"
+                >
+                <button onclick="sendQuestion()" title="Send question" class="send-btn" id="sendBtn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+                <button onclick="startVoice()" title="Voice input (Alt+V)" id="voiceBtn" class="voice-btn">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= CLASSROOM LECTURE TRANSCRIBER & AUTO-NOTES ================= -->
+<section class="section classroom-section" id="classroom">
+    <div class="section-title">
+        <span class="section-sub">ACADEMIC ASSISTANCE</span>
+        <h2>Live Classroom Lecture Transcriber</h2>
+        <p>
+            Real-time speech captioning with high-contrast subtitles and automated revision study notes generator.
+        </p>
+    </div>
+
+    <div class="classroom-container glass-card">
+        <div class="classroom-controls">
+            <div class="caption-topic-input">
+                <label for="lectureTopic"><i class="fa-solid fa-book-open"></i> Lecture Topic / Course:</label>
+                <input type="text" id="lectureTopic" placeholder="e.g. Data Structures & Algorithms, Block A">
+            </div>
+
+            <div class="caption-actions">
+                <button id="btnToggleLecture" class="lecture-btn" onclick="toggleLectureTranscription()">
+                    <i class="fa-solid fa-microphone"></i> Start Transcribing
+                </button>
+                <button id="btnLectureLang" class="lecture-btn lang-toggle-btn" onclick="toggleLectureLanguage()" title="Switch transcription language between English and Hindi">
+                    <i class="fa-solid fa-language"></i> <span id="lectureLangText">English (en-IN)</span>
+                </button>
+                <button class="lecture-btn notes-btn" onclick="generateLectureNotes()">
+                    <i class="fa-solid fa-file-pen"></i> Generate Study Notes
+                </button>
+                <button class="lecture-btn download-btn" onclick="downloadLectureNotes()">
+                    <i class="fa-solid fa-download"></i> Save Notes (.txt)
+                </button>
+                <button class="lecture-btn clear-btn" onclick="clearLectureTranscript()">
+                    <i class="fa-solid fa-trash-can"></i> Clear
+                </button>
+            </div>
+        </div>
+
+        <!-- Live Subtitle Display Box -->
+        <div class="subtitles-display" id="subtitlesDisplay" aria-live="polite">
+            <span class="subtitle-placeholder">Click 'Start Transcribing' to begin live lecture captions...</span>
+        </div>
+
+        <!-- Generated Revision Notes Display Card -->
+        <div class="lecture-notes-card" id="lectureNotesCard" style="display:none;">
+            <div class="notes-header">
+                <span><i class="fa-solid fa-graduation-cap"></i> Structured Revision Study Notes</span>
+                <span id="notesTimestamp" class="notes-time"></span>
+            </div>
+            <div class="notes-content" id="notesContent"></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= CAMPUS ACCESSIBLE FACILITIES DIRECTORY ================= -->
+<section class="section facilities-section" id="facilities">
+    <div class="section-title">
+        <span class="section-sub">ACCESSIBILITY INFRASTRUCTURE</span>
+        <h2>Campus Accessible Facilities</h2>
+        <p>
+            Quick-access directory for verified step-free amenities with one-click direct Dijkstra routing.
+        </p>
+    </div>
+
+    <div class="facility-filters">
+        <button class="filter-btn active" onclick="filterFacilities('all')">All Facilities</button>
+        <button class="filter-btn" onclick="filterFacilities('Restroom')"><i class="fa-solid fa-restroom"></i> Restrooms</button>
+        <button class="filter-btn" onclick="filterFacilities('Power')"><i class="fa-solid fa-bolt"></i> Recharging</button>
+        <button class="filter-btn" onclick="filterFacilities('Academic')"><i class="fa-solid fa-graduation-cap"></i> Assistive Tech</button>
+        <button class="filter-btn" onclick="filterFacilities('Medical')"><i class="fa-solid fa-kit-medical"></i> Medical</button>
+    </div>
+
+    <div class="facilities-grid" id="facilitiesGrid"></div>
+</section>
+
+
+<!-- ================= CAMPUS NAVIGATION & COMPASS ================= -->
+<section class="section navigation-section" id="navigation">
+    <div class="section-title">
+        <span class="section-sub">DIJKSTRA CAMPUS ROUTING</span>
+        <h2>Precision Step-Free Navigation & Audio Compass</h2>
+        <p>
+            Guarantees 100% stair-free paths for wheelchairs and tactile ground guides for white canes.
+        </p>
+    </div>
+
+    <div class="navigation-container">
+        <!-- FORM & COMPASS -->
+        <div class="navigation-form glass-card">
+            <label for="currentLocation">Starting Location</label>
+            <select id="currentLocation" onchange="findRoute()">
+                <optgroup label="Ground Floor (Campus Level 0)">
+                    <option value="Main Gate" selected>Main Gate (Entrance)</option>
+                    <option value="Administration Block">Administration Block</option>
+                    <option value="CSE Department">CSE Department (Block A)</option>
+                    <option value="CSE Lab">CSE Lab Annex</option>
+                    <option value="Central Garden">Central Garden Concourse</option>
+                    <option value="Library">Central Library</option>
+                    <option value="Cafeteria">Student Cafeteria</option>
+                    <option value="Auditorium">Auditorium & Convocation Hall</option>
+                </optgroup>
+                <optgroup label="First Floor (Level 1)">
+                    <option value="Dean Academic Office">Dean Academic Office (Admin F1)</option>
+                    <option value="CSE AI Research Lab">CSE AI Research Lab (Block A F1)</option>
+                    <option value="Digital Library & Braille Center">Digital Library & Braille Center (F1)</option>
+                </optgroup>
+                <optgroup label="Second Floor (Level 2)">
+                    <option value="CSE Seminar Hall">CSE Seminar Hall (Block A F2)</option>
+                </optgroup>
+                <optgroup label="Regional Transit & City Landmarks (Wider Map)">
+                    <option value="University Metro Station">University Metro Station (Yellow Line)</option>
+                    <option value="Campus Bus Terminal">Campus Bus Terminal (Feeder Routes)</option>
+                    <option value="City General Hospital">City General Hospital & Emergency Trauma</option>
+                    <option value="South Campus Hostels">South Campus Hostels & Student Village</option>
+                    <option value="24x7 Accessible City Pharmacy">24x7 Accessible City Pharmacy</option>
+                    <option value="Tech & Science Research Park">National Science & Tech Research Park</option>
+                    <option value="Central Railway Station Connector">Central Railway Station Connector</option>
+                </optgroup>
+            </select>
+
+            <div class="swap-btn-container">
+                <button type="button" class="swap-btn" onclick="swapRouteEndpoints()" title="Swap Starting Location and Destination">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i> Swap Origin & Destination
+                </button>
+            </div>
+
+            <label for="destination">Destination</label>
+            <select id="destination" onchange="findRoute()">
+                <optgroup label="Ground Floor (Campus Level 0)">
+                    <option value="Library" selected>Central Library</option>
+                    <option value="CSE Department">CSE Department (Block A)</option>
+                    <option value="CSE Lab">CSE Lab Annex</option>
+                    <option value="Auditorium">Auditorium & Convocation Hall</option>
+                    <option value="Cafeteria">Student Cafeteria</option>
+                    <option value="Administration Block">Administration Block</option>
+                    <option value="Central Garden">Central Garden Concourse</option>
+                    <option value="Main Gate">Main Gate (Entrance)</option>
+                </optgroup>
+                <optgroup label="First Floor (Level 1)">
+                    <option value="Dean Academic Office">Dean Academic Office (Admin F1)</option>
+                    <option value="CSE AI Research Lab">CSE AI Research Lab (Block A F1)</option>
+                    <option value="Digital Library & Braille Center">Digital Library & Braille Center (F1)</option>
+                </optgroup>
+                <optgroup label="Second Floor (Level 2)">
+                    <option value="CSE Seminar Hall">CSE Seminar Hall (Block A F2)</option>
+                </optgroup>
+                <optgroup label="Regional Transit & City Landmarks (Wider Map)">
+                    <option value="University Metro Station">University Metro Station (Yellow Line)</option>
+                    <option value="Campus Bus Terminal">Campus Bus Terminal (Feeder Routes)</option>
+                    <option value="City General Hospital">City General Hospital & Emergency Trauma</option>
+                    <option value="South Campus Hostels">South Campus Hostels & Student Village</option>
+                    <option value="24x7 Accessible City Pharmacy">24x7 Accessible City Pharmacy</option>
+                    <option value="Tech & Science Research Park">National Science & Tech Research Park</option>
+                    <option value="Central Railway Station Connector">Central Railway Station Connector</option>
+                </optgroup>
+            </select>
+
+            <label for="mobilityMode">Mobility Profile</label>
+            <select id="mobilityMode" onchange="findRoute()">
+                <option value="wheelchair" selected>Manual / Electric Wheelchair (Ramp & Elevator Mandatory)</option>
+                <option value="cane">White Cane / Visually Impaired (Tactile Paving Priority)</option>
+                <option value="standard">Standard Pedestrian (Fastest Accessible Route)</option>
+            </select>
+
+            <label class="checkbox">
+                <input type="checkbox" id="avoidStairs" checked onchange="findRoute()">
+                <span><strong>Avoid all stairs & steps</strong> (100% Ramp Guarantee)</span>
+            </label>
+
+            <button onclick="findRoute()" class="nav-btn primary-nav-btn glow-btn">
+                <i class="fa-solid fa-route"></i>
+                Calculate Dijkstra Route
+            </button>
+
+            <button onclick="startLiveNavigation()" id="btnStartLiveNav" class="nav-btn live-nav-btn">
+                <i class="fa-solid fa-compass"></i>
+                Start Live Turn-by-Turn Navigation
+            </button>
+
+            <!-- ACCESSIBLE AUDIO COMPASS MINI DIAL -->
+            <div class="compass-widget" onclick="announceCompassBearing()">
+                <div class="compass-dial" id="compassDial">
+                    <div class="compass-needle" id="compassNeedle"></div>
+                    <span class="compass-letter north">N</span>
+                    <span class="compass-letter east">E</span>
+                    <span class="compass-letter south">S</span>
+                    <span class="compass-letter west">W</span>
+                </div>
+                <div class="compass-info">
+                    <strong id="compassHeadingText">Heading: 45° (NE)</strong>
+                    <span id="compassRelativeText">Click dial to hear building clock directions</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROUTE RESULT & 3D ARCHITECTURAL SVG MAP -->
+        <div class="route-result glass-card">
+            <div class="map-wrapper">
+                <!-- Dual-Mode Map Switcher: Campus vs. Wider City & Regional -->
+                <div class="map-view-switcher">
+                    <div class="map-tabs-group">
+                        <button type="button" class="map-mode-tab active" id="tabCampusMap" onclick="setMapMode('campus')">
+                            <i class="fa-solid fa-building-columns"></i> Campus Blueprint
+                        </button>
+                        <button type="button" class="map-mode-tab" id="tabCityMap" onclick="setMapMode('city')">
+                            <i class="fa-solid fa-map-location-dot"></i> Wider City & Regional Transit Map
+                        </button>
+                    </div>
+                    <div class="regional-status-pill" id="regionalStatusPill">
+                        <i class="fa-solid fa-train-subway"></i> <span>Metro & Regional Feeder Grid</span>
+                    </div>
+                </div>
+
+                <!-- Faster vs. Slower / Step-Free Route Selector Bar -->
+                <div class="route-speed-bar" id="routeSpeedBar">
+                    <div class="speed-toggle-group">
+                        <button type="button" class="speed-btn" id="btnSpeedFast" onclick="setRouteSpeedMode('fastest')" title="View fastest direct route">
+                            <i class="fa-solid fa-bolt"></i> <span>⚡ Fastest Route</span>
+                            <span class="speed-time-badge" id="fastestTimeBadge">-- min</span>
+                        </button>
+                        <button type="button" class="speed-btn active" id="btnSpeedAcc" onclick="setRouteSpeedMode('accessible')" title="View 100% accessible step-free route">
+                            <i class="fa-solid fa-wheelchair"></i> <span>🛡️ Step-Free (Recommended)</span>
+                            <span class="speed-time-badge acc-badge" id="accessibleTimeBadge">-- min</span>
+                        </button>
+                    </div>
+                    <div class="speed-comparison-pill" id="speedComparisonPill">
+                        <i class="fa-solid fa-circle-info"></i> <span id="speedComparisonText">Route options ready</span>
+                    </div>
+                </div>
+
+                <!-- Multi-Floor Level Switcher & Map Selection Mode (Campus View Only) -->
+                <div class="floor-selector-bar" id="floorSelectorBar">
+                    <div class="floor-button-group">
+                        <span class="floor-label"><i class="fa-solid fa-layer-group"></i> Level:</span>
+                        <button class="floor-btn active" id="btnFloor0" onclick="switchFloorView(0)">Ground Floor</button>
+                        <button class="floor-btn" id="btnFloor1" onclick="switchFloorView(1)">Level 1 (Labs & Offices)</button>
+                        <button class="floor-btn" id="btnFloor2" onclick="switchFloorView(2)">Level 2 (Seminar Hall)</button>
+                    </div>
+                    <div class="map-mode-group">
+                        <span class="mode-label"><i class="fa-solid fa-hand-pointer"></i> Map Click:</span>
+                        <button type="button" class="node-mode-btn" id="btnModeStart" onclick="setMapClickMode('start')" title="Clicking map sets Start location">🚩 Start</button>
+                        <button type="button" class="node-mode-btn active" id="btnModeDest" onclick="setMapClickMode('dest')" title="Clicking map sets Destination">🎯 Destination</button>
+                    </div>
+                </div>
+
+                <svg id="campusSvg" viewBox="0 0 800 550" aria-label="Interactive Dijkstra Campus Map">
+                    <defs>
+                        <linearGradient id="walkwayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.8"/>
+                            <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.8"/>
+                        </linearGradient>
+                        <filter id="shadowFilter" x="-10%" y="-10%" width="120%" height="130%">
+                            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.12"/>
+                        </filter>
+                    </defs>
+
+                    <rect width="800" height="550" fill="#f8fafc"/>
+                    
+                    <!-- Base Architectural Walkways -->
+                    <path d="M 100 480 L 180 420 L 240 380 L 330 320 L 420 260 L 500 180" stroke="url(#walkwayGrad)" stroke-width="26" stroke-linecap="round" fill="none"/>
+                    <path d="M 180 420 L 410 380 L 580 350 L 680 200" stroke="url(#walkwayGrad)" stroke-width="26" stroke-linecap="round" fill="none"/>
+                    <path d="M 330 320 L 410 380" stroke="url(#walkwayGrad)" stroke-width="22" stroke-linecap="round" fill="none"/>
+                    <path d="M 240 380 L 320 140" stroke="url(#walkwayGrad)" stroke-width="24" stroke-linecap="round" fill="none"/>
+                    <path d="M 420 260 L 320 140" stroke="url(#walkwayGrad)" stroke-width="20" stroke-linecap="round" fill="none"/>
+
+                    <!-- Tactile Pavers Guide Overlay (Floor 0) -->
+                    <path d="M 100 480 L 180 420 L 240 380 L 330 320 L 420 260 L 500 180" stroke="#eab308" stroke-width="4" stroke-dasharray="6 4" fill="none" opacity="0.85"/>
+                    <path d="M 180 420 L 410 380 L 580 350 L 680 200" stroke="#eab308" stroke-width="4" stroke-dasharray="6 4" fill="none" opacity="0.85"/>
+                    <path d="M 330 320 L 410 380" stroke="#eab308" stroke-width="4" stroke-dasharray="6 4" fill="none" opacity="0.85"/>
+
+                    <!-- Level 1 Skywalk Corridor -->
+                    <path id="skywalkBridgePath" d="M 420 260 L 500 180" stroke="#38bdf8" stroke-width="12" stroke-dasharray="4 4" fill="none" style="display:none;"/>
+
+                    <!-- Live Active Computed Dijkstra Path -->
+                    <path id="activeRoutePath" d="" stroke="#635bff" stroke-width="10" stroke-linecap="round" fill="none" class="animated-route"/>
+
+                    <!-- Campus Landmarks (Ground Floor) -->
+                    <g class="map-node" data-name="Main Gate" data-floor="0" onclick="selectMapNode('Main Gate')" filter="url(#shadowFilter)">
+                        <circle cx="100" cy="480" r="28" fill="#635bff"/>
+                        <text x="100" y="485" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">GATE</text>
+                        <text x="100" y="522" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">Main Gate</text>
+                    </g>
+
+                    <g class="map-node" data-name="Administration Block" data-floor="0" onclick="selectMapNode('Administration Block')" filter="url(#shadowFilter)">
+                        <rect x="180" y="345" width="120" height="70" rx="12" fill="#2563eb"/>
+                        <text x="240" y="380" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Admin Block</text>
+                        <text x="240" y="400" text-anchor="middle" fill="#bfdbfe" font-size="10">Ramp + Lift</text>
+                    </g>
+
+                    <g class="map-node" data-name="Central Garden" data-floor="0" onclick="selectMapNode('Central Garden')" filter="url(#shadowFilter)">
+                        <circle cx="410" cy="380" r="24" fill="#0d9488"/>
+                        <text x="410" y="384" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">GARDEN</text>
+                        <text x="410" y="415" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Quiet Zone</text>
+                    </g>
+
+                    <g class="map-node" data-name="Library" data-floor="0" onclick="selectMapNode('Library')" filter="url(#shadowFilter)">
+                        <rect x="520" y="315" width="120" height="70" rx="12" fill="#059669"/>
+                        <text x="580" y="350" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Library</text>
+                        <text x="580" y="370" text-anchor="middle" fill="#a7f3d0" font-size="10">Ground Ramp</text>
+                    </g>
+
+                    <g class="map-node" data-name="CSE Department" data-floor="0" onclick="selectMapNode('CSE Department')" filter="url(#shadowFilter)">
+                        <rect x="360" y="225" width="120" height="70" rx="12" fill="#7c3aed"/>
+                        <text x="420" y="260" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">CSE Dept</text>
+                        <text x="420" y="280" text-anchor="middle" fill="#ddd6fe" font-size="10">Block A (Lift)</text>
+                    </g>
+
+                    <g class="map-node" data-name="Cafeteria" data-floor="0" onclick="selectMapNode('Cafeteria')" filter="url(#shadowFilter)">
+                        <rect x="260" y="110" width="120" height="60" rx="12" fill="#d97706"/>
+                        <text x="320" y="145" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Cafeteria</text>
+                        <text x="320" y="162" text-anchor="middle" fill="#fef3c7" font-size="10">Ground Level</text>
+                    </g>
+
+                    <g class="map-node" data-name="CSE Lab" data-floor="0" onclick="selectMapNode('CSE Lab')" filter="url(#shadowFilter)">
+                        <rect x="440" y="150" width="110" height="60" rx="12" fill="#0891b2"/>
+                        <text x="495" y="185" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">CSE Lab</text>
+                        <text x="495" y="202" text-anchor="middle" fill="#cffafe" font-size="10">Skywalk Access</text>
+                    </g>
+
+                    <g class="map-node" data-name="Auditorium" data-floor="0" onclick="selectMapNode('Auditorium')" filter="url(#shadowFilter)">
+                        <rect x="620" y="165" width="120" height="70" rx="12" fill="#db2777"/>
+                        <text x="680" y="200" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Auditorium</text>
+                        <text x="680" y="220" text-anchor="middle" fill="#fbcfe8" font-size="10">Wheelchair Bays</text>
+                    </g>
+
+                    <!-- Upper Floor Specific Landmarks (Level 1 & 2) -->
+                    <g class="map-node upper-floor-node" id="nodeDeanOffice" data-name="Dean Academic Office" data-floor="1" onclick="selectMapNode('Dean Academic Office')" filter="url(#shadowFilter)" style="display:none;">
+                        <rect x="175" y="340" width="130" height="70" rx="12" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+                        <text x="240" y="372" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Dean Office (F1)</text>
+                        <text x="240" y="392" text-anchor="middle" fill="#93c5fd" font-size="10">🛗 Admin Elevator</text>
+                    </g>
+
+                    <g class="map-node upper-floor-node" id="nodeCseAiLab" data-name="CSE AI Research Lab" data-floor="1" onclick="selectMapNode('CSE AI Research Lab')" filter="url(#shadowFilter)" style="display:none;">
+                        <rect x="355" y="220" width="130" height="70" rx="12" fill="#4c1d95" stroke="#c084fc" stroke-width="2"/>
+                        <text x="420" y="252" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">AI Lab (F1)</text>
+                        <text x="420" y="272" text-anchor="middle" fill="#e9d5ff" font-size="10">🛗 Block A Level 1</text>
+                    </g>
+
+                    <g class="map-node upper-floor-node" id="nodeDigitalLibrary" data-name="Digital Library & Braille Center" data-floor="1" onclick="selectMapNode('Digital Library & Braille Center')" filter="url(#shadowFilter)" style="display:none;">
+                        <rect x="515" y="310" width="130" height="70" rx="12" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+                        <text x="580" y="342" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Digital Library (F1)</text>
+                        <text x="580" y="362" text-anchor="middle" fill="#a7f3d0" font-size="10">🛗 Braille Center</text>
+                    </g>
+
+                    <g class="map-node upper-floor-node" id="nodeSeminarHall" data-name="CSE Seminar Hall" data-floor="2" onclick="selectMapNode('CSE Seminar Hall')" filter="url(#shadowFilter)" style="display:none;">
+                        <rect x="355" y="220" width="130" height="70" rx="12" fill="#831843" stroke="#f472b6" stroke-width="2"/>
+                        <text x="420" y="252" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Seminar Hall (F2)</text>
+                        <text x="420" y="272" text-anchor="middle" fill="#fbcfe8" font-size="10">🛗 Block A Level 2</text>
+                    </g>
+
+                    <!-- Dynamic Route Waypoint Dots Container -->
+                    <g id="waypointMarkers"></g>
+
+                    <!-- Pins & Walker Marker -->
+                    <circle id="startPin" cx="100" cy="480" r="14" fill="#16a34a" stroke="#ffffff" stroke-width="3" style="display:none;"/>
+                    <circle id="destPin" cx="580" cy="350" r="14" fill="#dc2626" stroke="#ffffff" stroke-width="3" style="display:none;"/>
+                    <circle id="walkerMarker" cx="100" cy="480" r="14" fill="#f59e0b" stroke="#ffffff" stroke-width="3" style="display:none;" class="walker-pulse"/>
+                </svg>
+
+                <!-- Wider City & Regional Transit Map Container (Leaflet OpenStreetMap) -->
+                <div id="cityMap" class="city-map-container" style="display:none;" aria-label="Wider City and Regional Transit Map"></div>
+
+                <!-- Map Legend -->
+                <div class="map-legend">
+                    <div class="legend-item"><span class="legend-dot start-dot"></span> <strong>Start</strong></div>
+                    <div class="legend-item"><span class="legend-dot dest-dot"></span> <strong>Destination</strong></div>
+                    <div class="legend-item"><span class="legend-line fast-line"></span> <strong>⚡ Fastest Path</strong></div>
+                    <div class="legend-item"><span class="legend-line route-line"></span> <strong>🛡️ Step-Free Path</strong></div>
+                    <div class="legend-item"><span class="legend-line tactile-line"></span> <strong>Tactile Pavers</strong></div>
+                    <div class="legend-item"><i class="fa-solid fa-elevator" style="color:#635bff;"></i> <strong>Elevator</strong></div>
+                    <div class="legend-item"><i class="fa-solid fa-train-subway" style="color:#0284c7;"></i> <strong>Metro Hub</strong></div>
+                </div>
+            </div>
+
+            <div class="route-details-panel">
+                <div class="route-header-info">
+                    <div id="routeSummaryText" class="route-summary">
+                        Select origin and destination to compute optimal step-free path.
+                    </div>
+                    <button id="btnSpeakRoute" onclick="speakCurrentRoute()" style="display:none;" class="small-btn">
+                        <i class="fa-solid fa-volume-high"></i> Read Route
+                    </button>
+                </div>
+
+                <div id="liveNavStatus" class="live-nav-status" style="display:none;">
+                    <div class="live-nav-header">
+                        <span><i class="fa-solid fa-location-crosshairs"></i> <strong>Live Turn-by-Turn Navigation Active</strong></span>
+                        <button onclick="stopLiveNavigation()" class="close-nav-btn">Stop</button>
+                    </div>
+                    <div id="liveStepInstruction" class="live-step-instruction">Follow route...</div>
+                </div>
+
+                <div id="routeMetrics" class="route-metrics" style="display:none;">
+                    <span class="metric-badge"><i class="fa-solid fa-person-walking"></i> <strong id="metricDistance">0 m</strong></span>
+                    <span class="metric-badge"><i class="fa-regular fa-clock"></i> <strong id="metricTime">0 min</strong></span>
+                    <span class="metric-badge ramp-badge"><i class="fa-solid fa-wheelchair"></i> Dijkstra Guaranteed</span>
+                </div>
+
+                <div id="routeBadges" class="features-badges"></div>
+                <ul id="stepList" class="step-list"></ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= PROFILE ================= -->
+<section class="profile-section" id="profile">
+    <div class="section-title">
+        <span class="section-sub">PERSONALIZATION</span>
+        <h2>Your Accessibility Profile</h2>
+        <p>Configure speech rate, audio cues, and wayfinding constraints saved in your browser.</p>
+    </div>
+
+    <div class="profile-card glass-card">
+        <div class="form-group">
+            <label for="userName">Your Name</label>
+            <input type="text" id="userName" placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+            <label for="language">Preferred Voice Language</label>
+            <select id="language" onchange="onLanguageChange()">
+                <option value="English">English (en-IN / en-US)</option>
+                <option value="Hindi">हिंदी (Hindi - hi-IN)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="profileMobility">Mobility & Navigation Mode</label>
+            <select id="profileMobility" onchange="syncMobilityProfile()">
+                <option value="wheelchair">Manual / Power Wheelchair (Ramp & Elevator Mandatory)</option>
+                <option value="cane">White Cane / Visually Impaired (Tactile Pavers Priority)</option>
+                <option value="standard">Standard Pedestrian (Shortest Walk)</option>
+            </select>
+        </div>
+
+        <div class="form-group toggle-row">
+            <div>
+                <label for="voiceGuidance">Audible Voice Guidance</label>
+                <p>Read AI vision, OCR text, and route instructions aloud.</p>
+            </div>
+            <input type="checkbox" id="voiceGuidance" checked>
+        </div>
+
+        <div class="form-group toggle-row">
+            <div>
+                <label for="obstacleAudioAlerts">Continuous Obstacle Audio Alerts</label>
+                <p>Spoken spatial warnings when objects enter your path within 1.5 meters.</p>
+            </div>
+            <input type="checkbox" id="obstacleAudioAlerts" checked>
+        </div>
+
+        <div class="form-group toggle-row">
+            <div>
+                <label for="soundEffectsToggle">Web Audio Feedback Chimes</label>
+                <p>Synthetic sound cues for camera shutter, pings, and hazard warnings.</p>
+            </div>
+            <input type="checkbox" id="soundEffectsToggle" checked onchange="toggleSoundFXFromProfile(this.checked)">
+        </div>
+
+        <div class="form-group toggle-row">
+            <div>
+                <label for="spatialAudioProfileToggle">3D Binaural Spatial Audio Panning</label>
+                <p>Pans obstacle alerts left or right in headphones based on camera position.</p>
+            </div>
+            <input type="checkbox" id="spatialAudioProfileToggle" checked onchange="toggleSpatialAudioFromProfile(this.checked)">
+        </div>
+
+        <div class="form-group toggle-row">
+            <div>
+                <label for="hapticToggle">Haptic Tactile Vibrations</label>
+                <p>Vibrates device for obstacle warnings, turns, and destination arrivals.</p>
+            </div>
+            <input type="checkbox" id="hapticToggle" checked>
+        </div>
+
+        <div class="form-group toggle-row">
+            <div>
+                <label for="fallDetectionToggle">Motion Sensor Fall & Impact Detection</label>
+                <p>Detects sudden impacts and starts a 15-second audible countdown before SOS.</p>
+            </div>
+            <input type="checkbox" id="fallDetectionToggle" checked onchange="toggleFallDetection(this.checked)">
+        </div>
+
+        <button class="save-btn glow-btn" onclick="saveProfile()">
+            <i class="fa-solid fa-floppy-disk"></i> Save Preferences
+        </button>
+
+        <p id="profileMessage" class="profile-message"></p>
+    </div>
+</section>
+
+
+<!-- ================= FACE MEMORY MODAL ================= -->
+<div class="help-modal" id="faceMemoryModal" role="dialog" aria-modal="true" aria-labelledby="faceModalTitle">
+    <div class="help-box glass-card face-box">
+        <button class="close" onclick="closeFaceMemoryModal()" aria-label="Close modal">×</button>
+        <div class="help-icon" style="color: #635bff;">
+            <i class="fa-solid fa-user-tag"></i>
+        </div>
+        <h2 id="faceModalTitle">Familiar Faces & Friends Memory</h2>
+        <p>Register campus friends and professors so Sahayak can recognize and announce them by name.</p>
+
+        <!-- Register Face Form -->
+        <div class="register-face-form">
+            <input type="text" id="faceContactName" placeholder="Enter Person's Name (e.g. Aman, Prof. Sharma)">
+            <input type="text" id="faceContactRole" placeholder="Role (Friend, Scribe, Faculty)">
+            <button onclick="saveFaceContact()" class="add-face-btn"><i class="fa-solid fa-user-plus"></i> Register Contact</button>
+        </div>
+
+        <!-- Registered Faces List -->
+        <div class="known-faces-list" id="knownFacesList"></div>
+    </div>
+</div>
+
+
+<!-- ================= KEYBOARD SHORTCUTS GUIDE MODAL ================= -->
+<div class="help-modal" id="keyboardHelpModal" role="dialog" aria-modal="true" aria-labelledby="kbModalTitle">
+    <div class="help-box glass-card">
+        <button class="close" onclick="closeKeyboardHelp()" aria-label="Close modal">×</button>
+        <div class="help-icon" style="color: #0284c7;">
+            <i class="fa-solid fa-keyboard"></i>
+        </div>
+        <h2 id="kbModalTitle">Accessibility Keyboard Shortcuts</h2>
+        <p>Control Sahayak AI quickly without lifting your hands from the keyboard:</p>
+
+        <div class="shortcuts-grid">
+            <div class="shortcut-row"><kbd>Alt + V</kbd> <span>Start Voice Command</span></div>
+            <div class="shortcut-row"><kbd>Alt + C</kbd> <span>Start Camera HUD</span></div>
+            <div class="shortcut-row"><kbd>Alt + M</kbd> <span>Scan Medicine & Expiry</span></div>
+            <div class="shortcut-row"><kbd>Alt + D</kbd> <span>Scan Document (OCR)</span></div>
+            <div class="shortcut-row"><kbd>Alt + N</kbd> <span>Calculate Campus Route</span></div>
+            <div class="shortcut-row"><kbd>Alt + B</kbd> <span>Open Braille Translator</span></div>
+            <div class="shortcut-row"><kbd>Alt + H</kbd> <span>Open Emergency SOS</span></div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ================= HELP & EMERGENCY MODAL WITH GPS SOS ================= -->
+<div class="help-modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="help-box glass-card">
+        <button class="close" onclick="closeHelp()" aria-label="Close modal">×</button>
+        <div class="help-icon">
+            <i class="fa-solid fa-shield-heart"></i>
+        </div>
+
+        <h2 id="helpModalTitle">Emergency Assistance & Escort</h2>
+        <p>
+            Need quick assistance or an accessible escort on campus? Press below to alert Campus Security or share your live GPS coordinates.
+        </p>
+
+        <div class="gps-status-box" id="gpsStatusBox">
+            <i class="fa-solid fa-location-dot"></i>
+            <span id="gpsCoordText">Fetching GPS coordinates...</span>
+        </div>
+
+        <div class="help-options">
+            <button onclick="startVoiceFromHelp()" class="modal-btn voice">
+                <i class="fa-solid fa-microphone"></i> Voice SOS
+            </button>
+            <button onclick="triggerEmergencyAlert()" class="modal-btn sos">
+                <i class="fa-solid fa-bell"></i> Request Security Escort
+            </button>
+        </div>
+
+        <a id="whatsappSosLink" target="_blank" class="whatsapp-sos-btn" href="#">
+            <i class="fa-brands fa-whatsapp"></i> Send Location via WhatsApp SOS
+        </a>
+
+        <div class="emergency-contacts-list">
+            <div class="contact-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                <div>
+                    <strong>Campus Security Quick Desk:</strong>
+                    <span><a href="tel:18007242925" style="color:inherit; text-decoration:none;">1800-SAHAYAK (Toll-Free)</a></span>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-kit-medical"></i>
+                <div>
+                    <strong>Emergency Health Center:</strong>
+                    <span>Ext. 108 / +91-98765-43210</span>
+                </div>
+            </div>
+        </div>
+
+        <p id="emergencyMessage" class="emergency-message"></p>
+    </div>
+</div>
+
+
+<!-- ================= FALL & IMPACT DETECTION COUNTDOWN MODAL ================= -->
+<div class="help-modal" id="fallDetectionModal" role="dialog" aria-modal="true" aria-labelledby="fallModalTitle">
+    <div class="help-box glass-card fall-box">
+        <div class="fall-siren-ring">
+            <i class="fa-solid fa-person-falling-burst"></i>
+        </div>
+        <h2 id="fallModalTitle">Sudden Impact / Fall Detected!</h2>
+        <p>A sudden drop or hard impact was registered by your device motion sensors.</p>
+        
+        <div class="fall-countdown-wrap">
+            <div class="countdown-circle">
+                <span class="countdown-number" id="fallCountdownSecs">15</span>
+            </div>
+            <span class="countdown-subtext">Seconds until automated SOS escort dispatch</span>
+        </div>
+
+        <div class="fall-actions">
+            <button onclick="cancelFallAlert()" class="fall-btn safe-btn">
+                <i class="fa-solid fa-circle-check"></i> I am Safe (Cancel)
+            </button>
+            <button onclick="confirmFallEmergency()" class="fall-btn sos-btn">
+                <i class="fa-solid fa-bell"></i> Alert Escort Now
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ================= LIVE BRAILLE TRANSLATOR MODAL ================= -->
+<div class="help-modal" id="brailleModal" role="dialog" aria-modal="true" aria-labelledby="brailleModalTitle">
+    <div class="help-box glass-card braille-box">
+        <button class="close" onclick="closeBrailleModal()" aria-label="Close modal">×</button>
+        <div class="help-icon" style="color: #635bff;">
+            <i class="fa-solid fa-braille"></i>
+        </div>
+        <h2 id="brailleModalTitle">Live Braille Transliteration & Tactile Cells</h2>
+        <p>Converts notices, medicine safety details, and lecture speech into Grade-1 Braille Unicode patterns.</p>
+
+        <div class="braille-input-wrap">
+            <input type="text" id="brailleInputText" placeholder="Type text or paste to transliterate into Braille..." oninput="translateToBraille(this.value)">
+            <button onclick="pasteFromLastOCR()" class="braille-paste-btn" title="Paste text from last scanned document"><i class="fa-solid fa-paste"></i> Paste OCR</button>
+        </div>
+
+        <div class="braille-unicode-display" id="brailleUnicodeDisplay" aria-live="polite">
+            <span class="braille-placeholder">Type above to display Braille Unicode dots...</span>
+        </div>
+
+        <div class="braille-cells-container" id="brailleCellsContainer"></div>
+
+        <div class="braille-actions">
+            <button onclick="copyBrailleUnicode()" class="small-btn"><i class="fa-solid fa-copy"></i> Copy Unicode</button>
+            <button onclick="speakBrailleDescription()" class="small-btn"><i class="fa-solid fa-volume-high"></i> Describe Dots</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <div class="footer-logo">
+        <i class="fa-solid fa-hands-helping"></i> Sahayak AI
+    </div>
+    <p>Empowering independence through next-generation multi-modal artificial intelligence.</p>
+    <p class="copyright">Sahayak AI Project &bull; Version 3.5 Assistive Platform</p>
+</footer>
+
+<script src="script.js?v=4.0"></script>
+</body>
+</html>
